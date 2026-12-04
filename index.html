@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="陆佰冲刺">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="dedication" content="Idun">
+<title>陆佰冲刺 · CET-6 十二月典藏旗舰</title>
+<link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link id="manifestLink" rel="manifest" href="./manifest.webmanifest">
+<style>
+  :root{
+    --silk:#FAF7F2;--alabaster:#FFFFFF;--trav:#F2ECE3;
+    --obsidian:#121720;--obsidian2:#1B2230;--sand:#EAE4DA;
+    --pine:#1B5343;--velvet:#6D283A;--gold:#B58B4C;--goldb:#D4AF6A;
+    --terra:#A63A3A;--ink:#1B222C;
+    --font-display:"Cormorant Garamond","Baskerville","Palatino","Songti SC",Georgia,serif;
+    --font-serifzh:"Noto Serif SC","Songti SC","STSong","PingFang SC",Georgia,serif;
+    --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background-color:#FAF7F2;color:#1B222C;font-family:var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.65;padding-bottom:env(safe-area-inset-bottom)}
+  button,input,textarea{font:inherit;color:inherit;margin:0}
+  button{background:transparent;border:0;padding:0;cursor:pointer}
+  button,a,input,textarea{touch-action:manipulation}
+  h1,h2,h3,h4,p{margin:0}
+  ::selection{background:rgba(109,40,58,.15)}
+
+  /* 字体与排版 */
+  .font-display{font-family:var(--font-display)}
+  .font-serifzh{font-family:var(--font-serifzh)}
+  .font-sans{font-family:var(--font-sans)}
+  .tabular{font-variant-numeric:tabular-nums}
+  .italic{font-style:italic}
+  .uppercase{text-transform:uppercase}
+  .select-none{-webkit-user-select:none;user-select:none}
+  .break-words{overflow-wrap:break-word;word-break:break-word}
+  .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .line-through{text-decoration:line-through}
+  .text-center{text-align:center}
+  .text-left{text-align:left}
+  .text-right{text-align:right}
+  .font-medium{font-weight:500}
+  .font-semibold{font-weight:600}
+  .font-bold{font-weight:700}
+
+  /* 植物宝石沙龙色彩系统 */
+  .bg-silk{background-color:#FAF7F2}
+  .bg-silk-blur{background-color:rgba(250,247,242,.92)}
+  .bg-alabaster{background-color:#FFFFFF}
+  .bg-trav{background-color:#F2ECE3}
+  .bg-trav-soft{background-color:rgba(242,236,227,.65)}
+  .bg-obsidian{background-color:#121720}
+  .bg-obsidian2{background-color:#1B2230}
+  .bg-obsidian-soft{background-color:rgba(18,23,32,.74)}
+  .bg-pine{background-color:#1B5343}
+  .bg-pine-soft{background-color:rgba(27,83,67,.09)}
+  .bg-velvet{background-color:#6D283A}
+  .bg-velvet-soft{background-color:rgba(109,40,58,.08)}
+  .bg-gold{background-color:#B58B4C}
+  .bg-gold-soft{background-color:rgba(181,139,76,.14)}
+  .bg-terra{background-color:#A63A3A}
+  .bg-terra-soft{background-color:rgba(166,58,58,.07)}
+  .bg-sand-soft{background-color:rgba(234,228,218,.08)}
+  .bg-ink-dim{background-color:rgba(27,34,44,.48)}
+
+  .text-ink{color:#1B222C}
+  .text-ink-80{color:rgba(27,34,44,.82)}
+  .text-ink-65{color:rgba(27,34,44,.65)}
+  .text-ink-50{color:rgba(27,34,44,.52)}
+  .text-ink-38{color:rgba(27,34,44,.38)}
+  .text-alabaster{color:#FFFFFF}
+  .text-obsidian{color:#121720}
+  .text-pine{color:#1B5343}
+  .text-velvet{color:#6D283A}
+  .text-gold{color:#B58B4C}
+  .text-gold-bright{color:#D4AF6A}
+  .text-terra{color:#A63A3A}
+  .text-sand{color:#EAE4DA}
+  .text-sand-70{color:rgba(234,228,218,.72)}
+  .text-sand-50{color:rgba(234,228,218,.52)}
+
+  .border{border-width:1px;border-style:solid;border-color:rgba(27,34,44,.12)}
+  .border-gold{border-color:#B58B4C}
+  .border-gold-soft{border-color:rgba(181,139,76,.45)}
+  .border-pine{border-color:#1B5343}
+  .border-velvet{border-color:rgba(109,40,58,.42)}
+  .border-terra{border-color:rgba(166,58,58,.38)}
+  .border-sand-soft{border-color:rgba(234,228,218,.18)}
+  .border-l-2{border-left-width:2px;border-left-style:solid}
+  .border-b-2{border-bottom-width:2px;border-bottom-style:solid}
+  .border-dashed{border-style:dashed}
+  .hairline{border:1px solid rgba(27,34,44,.09)}
+  .hb{border-bottom:1px solid rgba(27,34,44,.08)}
+  .ht{border-top:1px solid rgba(27,34,44,.08)}
+  .hbd{border:1px solid rgba(234,228,218,.14)}
+  .hbd-t{border-top:1px solid rgba(234,228,218,.14)}
+
+  .rounded-sm{border-radius:4px}
+  .rounded-md{border-radius:10px}
+  .rounded-lg{border-radius:14px}
+  .rounded-xl{border-radius:18px}
+  .rounded-full{border-radius:9999px}
+  .rounded-t-2xl{border-top-left-radius:18px;border-top-right-radius:18px}
+  .shadow-luxury{box-shadow:0 16px 36px -14px rgba(27,34,44,.12)}
+  .shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.28)}
+
+  /* 布局工具类 */
+  .hidden{display:none!important}
+  .block{display:block}
+  .inline-block{display:inline-block}
+  .flex{display:flex}
+  .inline-flex{display:inline-flex}
+  .grid{display:grid}
+  .flex-1{flex:1 1 0%}
+  .flex-col{flex-direction:column}
+  .flex-wrap{flex-wrap:wrap}
+  .shrink-0{flex-shrink:0}
+  .items-start{align-items:flex-start}
+  .items-center{align-items:center}
+  .items-end{align-items:flex-end}
+  .items-baseline{align-items:baseline}
+  .justify-center{justify-content:center}
+  .justify-between{justify-content:space-between}
+  .justify-end{justify-content:flex-end}
+  .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .col-span-full{grid-column:1 / -1}
+  .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}
+  .space-y-1>:not([hidden])~:not([hidden]){margin-top:.25rem}
+  .space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}
+  .space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:.625rem}
+  .space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}
+  .space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}
+  .space-y-6>:not([hidden])~:not([hidden]){margin-top:1.5rem}
+
+  .relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}.sticky{position:sticky}
+  .inset-0{inset:0}.top-0{top:0}.right-4{right:1rem}.left-0{left:0}
+  .z-40{z-index:40}.z-50{z-index:50}.z-70{z-index:70}.z-75{z-index:75}.z-80{z-index:80}.z-90{z-index:90}
+  .overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}
+  .w-full{width:100%}.min-w-0{min-width:0}.h-full{height:100%}
+  .w-3{width:.75rem}.h-3{height:.75rem}.w-3\.5{width:.875rem}.h-3\.5{height:.875rem}.w-4{width:1rem}.h-4{height:1rem}.w-9{width:2.25rem}.h-9{height:2.25rem}.w-12{width:3rem}.h-12{height:3rem}
+  .max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-6xl{max-width:72rem}
+  .mx-auto{margin-left:auto;margin-right:auto}
+  .p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+  .px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}
+  .py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-9{padding-top:2.25rem;padding-bottom:2.25rem}
+  .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}
+  .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}
+  .pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pb-10{padding-bottom:2.5rem}
+  .resize-y{resize:vertical}
+
+  @media (min-width:640px){
+    .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .sm\:items-center{align-items:center}
+    .sm\:rounded-xl{border-radius:18px}
+    .sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}
+  }
+  @media (min-width:768px){
+    .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .md\:p-7{padding:1.75rem}
+  }
+  @media (min-width:1024px){
+    .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .lg\:grid-studio{grid-template-columns:minmax(0,410px) minmax(0,1fr)}
+  }
+
+  /* 专属植物宝石沙龙装饰、3D 翻卡与触摸交互 */
+  .backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .safe-top-hdr{padding-top:env(safe-area-inset-top)}
+  .safe-toast{top:calc(4rem + env(safe-area-inset-top))}
+  .touch-min{min-height:44px}
+  .no-sb::-webkit-scrollbar{display:none}
+  .no-sb{-ms-overflow-style:none;scrollbar-width:none}
+
+  .salon-banner-card{
+    position:relative;overflow:hidden;border-radius:20px;
+    background:linear-gradient(155deg,#FFFFFF 0%,#FAF7F2 65%,#F4ECE1 100%);
+    border:1px solid rgba(181,139,76,.32);
+    box-shadow:0 20px 44px -20px rgba(109,40,58,.14), 0 4px 16px -6px rgba(27,83,67,.08);
+  }
+  .salon-banner-art{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;pointer-events:none;
+    filter:saturate(1.06) contrast(1.02);
+  }
+  .salon-banner-scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.90) 24%,rgba(250,247,242,.72) 68%,rgba(242,236,227,.50) 100%);
+  }
+
+  .tabbtn{position:relative;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:.35rem}
+  .tabbtn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#6D283A,#B58B4C);transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+  .tabbtn.on{color:#1B222C;font-weight:600}
+  .tabbtn.on::after{transform:scaleX(1)}
+
+  .flip-scene{perspective:1400px}
+  .flip-inner{position:relative;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.22,.61,.36,1);min-height:282px}
+  .flip-inner.flipped{transform:rotateY(180deg)}
+  .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;border-radius:16px}
+  .flip-back{position:absolute;inset:0;transform:rotateY(180deg);overflow-y:auto}
+  .flip-inner:not(.flipped) .flip-back{pointer-events:none}
+  .flip-inner.flipped .flip-front{pointer-events:none}
+
+  .card-hover{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+  @media (hover:hover){
+    .card-hover:hover{transform:translateY(-2px);border-color:rgba(181,139,76,.55);box-shadow:0 12px 26px -14px rgba(109,40,58,.18)}
+  }
+
+  .opt{width:100%;text-align:left;padding:12px 15px;min-height:46px;border:1px solid rgba(27,34,44,.12);border-radius:10px;background:#FFFFFF;transition:all .18s;font-size:14px;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:#B58B4C;background:#FAF7F2}
+  .opt:disabled{cursor:default}
+  .opt-ok{border-color:#1B5343!important;background:rgba(27,83,67,.09)!important;color:#1B5343;font-weight:500}
+  .opt-bad{border-color:#A63A3A!important;background:rgba(166,58,58,.08)!important;color:#A63A3A}
+
+  .chip-t{display:inline-flex;align-items:center;padding:8px 13px;min-height:40px;font-size:13px;border:1px solid rgba(27,34,44,.14);border-radius:10px;background:#FFFFFF;cursor:pointer;transition:all .18s;user-select:none}
+  .chip-t:hover:not(:disabled){border-color:#B58B4C;transform:translateY(-1px)}
+  .chip-t:disabled{opacity:.32;cursor:default;transform:none}
+  .chip-ok{border-color:#1B5343!important;background:#1B5343!important;color:#FAF7F2!important}
+  .chip-velvet{border-color:#6D283A!important;background:#6D283A!important;color:#FFFFFF!important}
+  .chip-bad{border-color:#A63A3A!important;background:#A63A3A!important;color:#FAF7F2!important}
+
+  /* 句内逐词可点朗读 */
+  .word-tok{display:inline;padding:1px 2px;border-radius:4px;transition:background .15s,color .15s;cursor:pointer}
+  .word-tok:hover,.word-tok:active{background:rgba(181,139,76,.22);color:#1B5343}
+
+  /* Section A 选词填空槽位 */
+  .cloze-slot{display:inline-flex;align-items:center;gap:4px;min-width:96px;padding:2px 9px;margin:0 3px;border-bottom:2px solid #B58B4C;background:rgba(181,139,76,.08);border-radius:6px 6px 2px 2px;font-family:var(--font-display);font-size:16px;font-weight:600;color:#1B222C;transition:all .18s;vertical-align:baseline}
+  .cloze-slot.active{background:rgba(109,40,58,.12);border-bottom-color:#6D283A;box-shadow:0 0 0 2px rgba(109,40,58,.18)}
+  .cloze-slot.ok{background:rgba(27,83,67,.12);border-bottom-color:#1B5343;color:#1B5343}
+  .cloze-slot.bad{background:rgba(166,58,58,.12);border-bottom-color:#A63A3A;color:#A63A3A}
+
+  /* Section B 路标关键词高亮 */
+  .cue-mark{background:rgba(212,175,106,.28);color:#6D283A;padding:0 3px;border-radius:3px;font-weight:600}
+
+  .idun-key{position:relative;display:inline-block;padding:0 3px;margin-right:1px;border-radius:4px;color:#B58B4C;font-weight:600;transition:color .22s,background-color .22s,transform .22s}
+  .idun-key.lit{color:#FFFFFF!important;background-color:#6D283A;transform:scale(1.12)}
+
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .shake{animation:shake .34s ease}
+
+  .text-xs{font-size:.75rem;line-height:1rem}
+  .text-sm{font-size:.875rem;line-height:1.25rem}
+  .text-base{font-size:1rem;line-height:1.5rem}
+  .text-lg{font-size:1.125rem;line-height:1.75rem}
+  .text-xl{font-size:1.25rem;line-height:1.75rem}
+  .text-2xl{font-size:1.5rem;line-height:2rem}
+  .text-3xl{font-size:1.875rem;line-height:2.25rem}
+  .text-\[9\.5px\]{font-size:9.5px}.text-\[10px\]{font-size:10px}.text-\[10\.5px\]{font-size:10.5px}
+  .text-\[11px\]{font-size:11px}.text-\[11\.5px\]{font-size:11.5px}.text-\[13px\]{font-size:13px}
+  .text-\[13\.5px\]{font-size:13.5px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}
+  .text-\[15\.5px\]{font-size:15.5px}.text-\[16px\]{font-size:16px}.text-\[16\.5px\]{font-size:16.5px}
+  .text-\[17px\]{font-size:17px}.text-\[20px\]{font-size:20px}.text-\[26px\]{font-size:26px}
+  .text-\[28px\]{font-size:28px}.text-\[34px\]{font-size:34px}.text-\[48px\]{font-size:48px}.text-\[54px\]{font-size:54px}
+
+  .leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.leading-relaxed{line-height:1.625}
+  .leading-\[1\.6\]{line-height:1.6}.leading-\[1\.65\]{line-height:1.65}.leading-\[1\.7\]{line-height:1.7}.leading-\[1\.8\]{line-height:1.8}.leading-\[2\.05\]{line-height:2.05}
+
+  .tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}
+  .tracking-\[\.15em\]{letter-spacing:.15em}.tracking-\[\.2em\]{letter-spacing:.2em}.tracking-\[\.22em\]{letter-spacing:.22em}
+  .tracking-\[\.24em\]{letter-spacing:.24em}.tracking-\[\.25em\]{letter-spacing:.25em}.tracking-\[\.26em\]{letter-spacing:.26em}
+  .tracking-\[\.28em\]{letter-spacing:.28em}.tracking-\[\.32em\]{letter-spacing:.32em}
+
+  .border-b{border-bottom:1px solid rgba(27,34,44,.12)}
+  .gap-5{gap:1.25rem}
+  .space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}
+  .p-2\.5{padding:.625rem}.p-3\.5{padding:.875rem}.p-7{padding:1.75rem}
+  .px-2{padding-left:.5rem;padding-right:.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}
+  .pt-6{padding-top:1.5rem}.pb-2{padding-bottom:.5rem}
+  .mr-1{margin-right:.25rem}.mt-2\.5{margin-top:.625rem}.mb-1\.5{margin-bottom:.375rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.my-4{margin-top:1rem;margin-bottom:1rem}
+  .w-6{width:1.5rem}.min-w-\[200px\]{min-width:200px}
+  .object-cover{object-fit:cover}
+  .cursor-pointer{cursor:pointer}.pointer-events-none{pointer-events:none}
+  .underline{text-decoration:underline}
+  .transition{transition:color .18s ease,background-color .18s ease,border-color .18s ease,opacity .18s ease,transform .18s ease,box-shadow .18s ease}
+  .hover\:bg-velvet:hover{background-color:#6D283A}
+  .hover\:border-gold:hover{border-color:#B58B4C}
+  .hover\:text-alabaster:hover{color:#FFFFFF}
+  .hover\:text-terra:hover{color:#A63A3A}
+  .hover\:underline:hover{text-decoration:underline}
+  .disabled\:opacity-40:disabled{opacity:.4;cursor:default}
+  .focus\:border-gold:focus{border-color:#B58B4C}
+  .focus\:outline-none:focus{outline:none}
+  .placeholder\:text-ink-38::placeholder{color:rgba(27,34,44,.38)}
+  .gback,.rate-opt,.loop-opt{cursor:pointer;transition:all .18s ease}
+
+  @media (min-width:640px){
+    .sm\:flex-row{flex-direction:row}
+  }
+  @media (min-width:768px){
+    .md\:text-2xl{font-size:1.5rem;line-height:2rem}
+    .md\:text-\[32px\]{font-size:32px}
+  }
+
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:rgba(234,228,218,.18);outline:none;border-radius:999px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:999px;background:#D4AF6A;border:2px solid #121720;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 顶栏 · Botanical Salon Header ═══════════ -->
+<header class="sticky top-0 z-50 safe-top-hdr bg-silk-blur backdrop-blur-md hb">
+  <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img id="crestThumb" src="./assets/golden-apple-crest.jpg" onerror="this.style.display='none'" alt="Golden Apple Crest" class="w-9 h-9 rounded-full object-cover border-gold-soft border shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="font-display italic text-lg font-semibold text-velvet tracking-tight">陆佰</span>
+          <span class="text-ink-38">·</span>
+          <span class="font-serifzh font-semibold text-sm tracking-wide truncate">CET-6 植物典藏沙龙</span>
+        </div>
+        <div class="flex items-center gap-2 text-[10.5px] text-ink-50 tabular">
+          <span>600+ 准备度 <strong id="readiness" class="text-pine">495.0</strong> / 710</span>
+          <span>·</span>
+          <span class="text-velvet font-medium"><strong id="xpVal">0</strong> XP · <span id="rankText">山茶见习生</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="voiceBtn" class="touch-min px-3 py-1.5 hairline rounded-full text-[11px] bg-alabaster flex items-center gap-1.5 hover:border-gold transition" title="多源真人音质与跟读工坊">
+        <i data-lucide="mic" class="w-3.5 h-3.5 text-velvet"></i>
+        <span id="voicePillText" class="tabular font-medium">US · 1.0x</span>
+      </button>
+      <button id="soundBtn" class="w-9 h-9 flex items-center justify-center hairline rounded-full bg-alabaster hover:border-gold transition" aria-label="声音开关">
+        <i data-lucide="volume-2" class="w-4 h-4"></i>
+      </button>
+      <button id="appEntryBtn" class="w-9 h-9 flex items-center justify-center hairline rounded-full bg-alabaster hover:border-gold transition" title="添加至 iPhone 主屏幕与进度备份" aria-label="主屏幕与备份">
+        <i data-lucide="smartphone" class="w-4 h-4 text-pine"></i>
+      </button>
+      <button id="resetBtn" class="w-9 h-9 flex items-center justify-center hairline rounded-full bg-alabaster text-ink-50 hover:text-terra transition" title="重置全部进度" aria-label="重置">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ 植物星图英雄序言 + 五维导航 ═══════════ -->
+<section class="max-w-6xl mx-auto px-4 pt-4">
+  <div class="salon-banner-card p-5 md:p-7">
+    <img src="./assets/botanical-banner.jpg" onerror="this.style.display='none'" alt="Botanical Crest" class="salon-banner-art">
+    <div class="salon-banner-scrim"></div>
+    <div class="relative grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-velvet-soft border border-velvet text-[10px] tracking-[.22em] uppercase text-velvet font-semibold">
+          DEC · MMXXVI · Botanical Salon Edition
+        </div>
+        <h1 class="mt-3 font-serifzh font-bold text-[26px] md:text-[32px] leading-snug text-ink">
+          十二月六级 <span class="font-display italic text-velvet">600+</span> 全能秘典
+        </h1>
+        <p class="mt-2 text-[13px] text-ink-65 leading-[1.7]">
+          集结 <strong class="text-pine">90 组核心词块与词根矩阵</strong>、<strong class="text-pine">15选10 选词填空</strong>、<strong class="text-pine">段落匹配定位</strong>、<strong class="text-pine">五大高阶语法</strong> 及 <strong class="text-velvet">真人音质影子跟读工坊</strong>——把整套考场优势收纳于一掌之间。
+        </p>
+
+        <!-- 隐蔽 I-D-U-N 四维入口（与初版一脉相承，手机端轻触即可奏响四音阶和弦） -->
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <div class="bg-alabaster hairline rounded-md p-2.5 cursor-pointer card-hover" data-go="lian">
+            <div class="text-[9.5px] tracking-[.15em] uppercase text-ink-50"><button type="button" class="idun-key" data-ik="I">I</button>NTENSIVE LISTENING</div>
+            <div class="font-serifzh font-semibold text-xs text-ink mt-0.5">听力破译 · 248.5分</div>
+          </div>
+          <div class="bg-alabaster hairline rounded-md p-2.5 cursor-pointer card-hover" data-go="shi">
+            <div class="text-[9.5px] tracking-[.15em] uppercase text-ink-50"><button type="button" class="idun-key" data-ik="D">D</button>EEP READING</div>
+            <div class="font-serifzh font-semibold text-xs text-ink mt-0.5">阅读A/B/C · 248.5分</div>
+          </div>
+          <div class="bg-alabaster hairline rounded-md p-2.5 cursor-pointer card-hover" data-go="lian">
+            <div class="text-[9.5px] tracking-[.15em] uppercase text-ink-50"><button type="button" class="idun-key" data-ik="U">U</button>NIFIED TRANSLATION</div>
+            <div class="font-serifzh font-semibold text-xs text-ink mt-0.5">热点汉译英 · 106.5分</div>
+          </div>
+          <div class="bg-alabaster hairline rounded-md p-2.5 cursor-pointer card-hover" data-go="fa">
+            <div class="text-[9.5px] tracking-[.15em] uppercase text-ink-50"><button type="button" class="idun-key" data-ik="N">N</button>UANCED WRITING</div>
+            <div class="font-serifzh font-semibold text-xs text-ink mt-0.5">体裁与语法 · 106.5分</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 交互式星图花冠 Mastery Constellation -->
+      <div class="bg-alabaster hairline rounded-xl p-4 shadow-luxury">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[9.5px] tracking-[.22em] uppercase text-gold font-semibold">MASTER CONSTELLATION · 星图花冠</div>
+            <div class="font-serifzh font-semibold text-sm text-ink mt-0.5">备考熟练度实时全景</div>
+          </div>
+          <span id="crestBadge" class="px-2.5 py-1 rounded-full bg-gold-soft border border-gold-soft text-[11px] font-medium text-velvet">山茶见习徽章</span>
+        </div>
+        <div class="mt-2 flex items-center justify-center">
+          <svg id="constellationSvg" viewBox="0 0 300 158" class="w-full max-w-md" style="height:142px"></svg>
+        </div>
+        <div id="constellationLegend" class="grid grid-cols-5 gap-1 text-center text-[10px] text-ink-65 tabular mt-1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="max-w-6xl mx-auto px-4 mt-4 hb">
+  <div class="flex gap-6 overflow-x-auto no-sb text-sm">
+    <button class="tabbtn on" data-t="ci"><span class="font-display italic text-gold text-base">词</span><span>90词与词根</span></button>
+    <button class="tabbtn" data-t="shi"><span class="font-display italic text-gold text-base">试</span><span>八阶真题全真盘</span></button>
+    <button class="tabbtn" data-t="lian"><span class="font-display italic text-gold text-base">练</span><span>五维反应实验室</span></button>
+    <button class="tabbtn" data-t="fa"><span class="font-display italic text-gold text-base">法</span><span>时间轴·语法·体裁</span></button>
+    <button class="tabbtn" data-t="zhan"><span class="font-display italic text-gold text-base">战</span><span>黑曜石模考室</span></button>
+  </div>
+</nav>
+
+<!-- ═══════════ 1. 词 · 90词库 + 词根工坊 + 逐词点读 ═══════════ -->
+<section id="p-ci" class="max-w-6xl mx-auto px-4 py-6">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div id="themeChips" class="flex flex-wrap gap-1.5"></div>
+    <button id="openCustomBtn" class="touch-min px-3.5 py-1.5 border border-velvet text-velvet bg-velvet-soft rounded-full text-xs font-medium inline-flex items-center gap-1.5 hover:bg-velvet hover:text-alabaster transition">
+      <i data-lucide="plus" class="w-3.5 h-3.5"></i>收录我的薄弱词
+    </button>
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-center gap-2">
+    <div class="relative flex-1 min-w-[200px]">
+      <input id="lexSearch" placeholder="检索英文、词根（如 sub- / ject）、中文释义或同义替换…" class="touch-min w-full px-3.5 py-2 bg-alabaster hairline rounded-lg text-xs placeholder:text-ink-38 focus:outline-none focus:border-gold">
+    </div>
+    <button id="unmasteredBtn" class="touch-min px-3.5 py-2 hairline rounded-lg bg-alabaster text-xs text-ink-65 hover:border-gold transition">只看未掌握</button>
+    <div class="text-xs text-ink-50 tabular">已掌握 <strong id="masterStat" class="text-pine">0 / 90</strong></div>
+  </div>
+
+  <div id="customForm" class="hidden mt-3 bg-alabaster border border-gold-soft rounded-xl p-4 space-y-2.5">
+    <div class="font-serifzh font-semibold text-sm text-velvet">录入个人薄弱词块（本地永久归档）</div>
+    <div class="grid sm:grid-cols-2 gap-2">
+      <input id="cwTerm" placeholder="英文词块 / 短语，如 strike a balance" class="touch-min px-3 py-2 hairline rounded-lg bg-silk text-xs">
+      <input id="cwZh" placeholder="中文核心释义，如 取得精妙平衡" class="touch-min px-3 py-2 hairline rounded-lg bg-silk text-xs">
+    </div>
+    <input id="cwEx" placeholder="真题例句（选填，录入后支持逐词点读与真人跟读）" class="touch-min w-full px-3 py-2 hairline rounded-lg bg-silk text-xs">
+    <div class="flex justify-end gap-2">
+      <button id="cwCancel" class="touch-min px-3.5 py-1.5 text-xs hairline rounded-lg">取消</button>
+      <button id="cwSave" class="touch-min px-4 py-1.5 text-xs bg-pine text-alabaster rounded-lg font-medium">保存归档 +5 XP</button>
+    </div>
+  </div>
+
+  <div id="wordGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+</section>
+
+<!-- ═══════════ 2. 试 · 八阶全真考核（含真实 15选10 & 段落匹配） ═══════════ -->
+<section id="p-shi" class="hidden max-w-6xl mx-auto px-4 py-6">
+  <div id="stepper" class="flex items-center gap-2 overflow-x-auto no-sb pb-2"></div>
+  <div id="stageBox" class="mt-4"></div>
+</section>
+
+<!-- ═══════════ 3. 练 · 五维反应实验室 ═══════════ -->
+<section id="p-lian" class="hidden max-w-6xl mx-auto px-4 py-6">
+  <div id="gameMenu" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  <div id="gameBox" class="hidden"></div>
+</section>
+
+<!-- ═══════════ 4. 法 · 考场时间轴 · 五大核心语法 · 体裁攻略 ═══════════ -->
+<section id="p-fa" class="hidden max-w-6xl mx-auto px-4 py-6">
+  <div id="lawTabs" class="flex gap-5 overflow-x-auto no-sb hb text-sm"></div>
+  <div id="lawBox" class="mt-5"></div>
+</section>
+
+<!-- ═══════════ 5. 战 · 黑曜石决战模考室 ═══════════ -->
+<section id="p-zhan" class="hidden">
+  <div class="bg-obsidian text-sand w-full pb-10">
+    <div class="relative overflow-hidden border-b hbd">
+      <img src="./assets/obsidian-astrolabe.jpg" onerror="this.style.display='none'" alt="Obsidian Astrolabe" class="w-full" style="height:138px;object-fit:cover;opacity:.34">
+      <div class="absolute inset-0 flex flex-col justify-end p-5 max-w-6xl mx-auto" style="background:linear-gradient(180deg,rgba(18,23,32,.25),rgba(18,23,32,.96))">
+        <div class="text-[10px] tracking-[.28em] uppercase text-gold-bright">OBSIDIAN TIMED SALON · 15:00–17:25</div>
+        <h2 class="font-serifzh font-semibold text-xl md:text-2xl text-sand mt-1">战 · 全真限时模考室与 710 算分仪</h2>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 pt-6">
+      <!-- 16:10 答题卡一强提醒 -->
+      <div class="rounded-xl p-3.5 bg-velvet-soft border border-velvet text-xs flex flex-wrap items-center justify-between gap-2 mb-6">
+        <span class="text-sand"><strong>考场生命线预警：</strong><span class="text-gold-bright font-semibold">16:10</span> 听力结束广播响起时<strong class="text-gold-bright">立即收答题卡一</strong>（作文 + 听力），务必边听边涂卡！</span>
+        <span class="text-sand-70 tabular">整卷全程计时完成即赠 +100 XP</span>
+      </div>
+
+      <div class="grid lg:grid-studio gap-8 items-start">
+        <div class="bg-obsidian2 hbd rounded-xl p-6">
+          <div id="modePills" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex justify-center mt-6">
+            <div class="relative" style="width:236px;height:236px">
+              <svg viewBox="0 0 260 260" class="w-full h-full">
+                <circle cx="130" cy="130" r="118" stroke="rgba(234,228,218,.12)" stroke-width="6" fill="none"/>
+                <circle id="ringFg" cx="130" cy="130" r="118" stroke="#D4AF6A" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="741.42" stroke-dashoffset="0" transform="rotate(-90 130 130)" style="transition:stroke-dashoffset .3s linear"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div id="timeText" class="font-display font-medium text-[54px] leading-none tabular text-sand">15:00</div>
+                <div id="timeSub" class="text-[11px] tracking-[.26em] text-sand-50 mt-2 uppercase">微冲刺</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-2 mt-5">
+            <button id="tmGo" class="touch-min inline-flex items-center gap-2 px-6 py-2.5 bg-gold text-obsidian text-xs font-semibold tracking-wider rounded-full"><i data-lucide="play" class="w-3.5 h-3.5"></i><span>开始计时</span></button>
+            <button id="tmReset" class="touch-min inline-flex items-center gap-2 px-5 py-2.5 border border-sand-soft text-xs text-sand rounded-full"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>归零</button>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="bg-obsidian2 hbd rounded-xl p-5">
+            <div class="text-[10px] tracking-[.28em] uppercase text-gold-bright mb-2">Phase Pacing · 分段配速节拍</div>
+            <div id="paceList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="bg-obsidian2 hbd rounded-xl p-5">
+            <div class="flex items-center justify-between">
+              <div class="text-[10px] tracking-[.28em] uppercase text-gold-bright">Scratchpad · 无干扰实时草稿板</div>
+              <div id="scratchCount" class="text-[11px] text-sand-50 tabular">字符 0 · 英文词 0</div>
+            </div>
+            <textarea id="scratch" rows="5" placeholder="听写同义替换、写作三段式提纲或段落汉译英草稿（自动保存本地）…" class="mt-2.5 w-full bg-obsidian hbd rounded-lg p-3.5 text-sm text-sand focus:outline-none focus:border-gold resize-y leading-[1.7]"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 710分算分预测器 -->
+      <div class="bg-obsidian2 hbd rounded-xl p-6 mt-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-serifzh font-semibold text-lg text-sand">710 分算分预测仪 <span class="text-[10px] tracking-[.25em] uppercase text-gold-bright ml-1">3.55 · 7.1 · 14.2 权重校准</span></h3>
+          <p class="text-[11.5px] text-sand-50">实时测算与 600+ 差距，自动定位最值得突击的一科</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 mt-5 items-center">
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs"><span>听力 Listening (Section C 占 14.2 分/题)</span><span class="tabular text-gold-bright" id="vL">180.0 / 248.5</span></div>
+              <input type="range" id="slL" min="0" max="248.5" step="0.5">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span>阅读 Reading (Section C 占 14.2 分/题)</span><span class="tabular text-gold-bright" id="vR">175.0 / 248.5</span></div>
+              <input type="range" id="slR" min="0" max="248.5" step="0.5">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span>写作与翻译 Writing &amp; Translation (各 106.5)</span><span class="tabular text-gold-bright" id="vW">140.0 / 213</span></div>
+              <input type="range" id="slW" min="0" max="213" step="0.5">
+            </div>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2.5">
+              <div id="predTotal" class="font-display font-semibold text-[54px] leading-none tabular text-sand">495.0</div>
+              <div class="text-xs text-sand-50 tabular">/ 710</div>
+            </div>
+            <div id="predGap" class="mt-2 text-xs text-sand-70"></div>
+            <div id="predBars" class="mt-3 space-y-2.5"></div>
+            <div id="predRec" class="mt-4 border-l-2 border-gold bg-sand-soft px-4 py-3 text-xs leading-[1.65] text-sand"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 刊尾题献触发器 (DEC · MMXXVI · FOR I.) ═══════════ -->
+<footer class="py-9 flex flex-col items-center pb-10">
+  <div class="w-full max-w-6xl ht"></div>
+  <button id="colophonTrigger" type="button" title="Golden Apples of Renewal" class="mt-4 px-5 py-3 flex items-center gap-2 text-[10px] tracking-[.22em] text-gold uppercase select-none transition" style="opacity:.32">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C9 4.8 4.5 6.2 4.5 10.5c0 4.6 3.2 9 7.5 9s7.5-4.4 7.5-9c0-4.3-4.5-5.7-7.5-3.5z"/><path d="M12 7c0-2.2 1.2-3.8 3.2-4.4"/><path d="M15.5 4.2c1.4-.5 2.6-.3 3.3.4"/></svg>
+    <span>DEC · MMXXVI · FOR I.</span>
+    <span id="colophonDot" class="hidden rounded-full bg-velvet" style="width:6px;height:6px"></span>
+  </button>
+</footer>
+
+<div id="toasts" class="fixed safe-toast right-4 z-80 flex flex-col gap-2 items-end pointer-events-none"></div>
+
+<!-- 重置确认模态 -->
+<div id="resetModal" class="fixed inset-0 z-70 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-ink-dim backdrop-blur-md" data-close="reset"></div>
+  <div class="relative bg-alabaster hairline rounded-xl max-w-sm w-full p-6 shadow-2xl">
+    <div class="font-serifzh font-semibold text-lg">重置全部备考进度？</div>
+    <p class="text-xs text-ink-65 mt-2 leading-[1.65]">将清空已掌握词汇、XP、八阶通关印记、个人薄弱词与模考草稿。</p>
+    <div class="mt-5 flex gap-2 justify-end">
+      <button id="cancelReset" class="touch-min px-4 py-2 text-xs hairline rounded-full">再想想</button>
+      <button id="confirmReset" class="touch-min px-4 py-2 text-xs bg-terra text-alabaster rounded-full">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 多源音质 + 音节连读 + 影子跟读回声工坊 ═══════════ -->
+<div id="voiceModal" class="fixed inset-0 z-75 hidden items-end sm:items-center justify-center sm:p-4">
+  <div class="absolute inset-0 bg-ink-dim backdrop-blur-md" data-close="voice"></div>
+  <div class="relative bg-alabaster hairline rounded-t-2xl sm:rounded-xl max-w-md w-full p-6 shadow-2xl overflow-hidden" style="max-height:88vh;overflow-y:auto">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-[9.5px] tracking-[.25em] uppercase text-velvet font-semibold">MULTI-SOURCE ACOUSTIC STUDIO</div>
+        <h3 class="font-serifzh font-semibold text-lg mt-0.5">多源真人发音与影子跟读室</h3>
+      </div>
+      <button id="closeVoiceModal" class="w-9 h-9 flex items-center justify-center hairline rounded-full text-ink-50" aria-label="关闭"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+
+    <div class="mt-3 bg-trav-soft hairline rounded-lg p-3 text-xs text-ink-80 space-y-1">
+      <div>声源链：<strong class="text-pine">Youdao 原声词典 → DictionaryAPI 母语库 → Apple 增强神经语音</strong></div>
+      <div class="text-[11px] text-ink-50">当前系统音色：<span id="detectedVoiceName" class="text-velvet font-medium">检测中…</span></div>
+    </div>
+
+    <div class="mt-4">
+      <div class="text-[10px] tracking-[.2em] uppercase text-ink-50 mb-1.5">考试口音偏好 Accent</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="accUSBtn" class="touch-min px-3 py-2 hairline rounded-lg text-xs">US 美音标准</button>
+        <button id="accUKBtn" class="touch-min px-3 py-2 hairline rounded-lg text-xs">UK 英音主播</button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <div class="text-[10px] tracking-[.2em] uppercase text-ink-50 mb-1.5">精听倍速 Speed</div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button class="rate-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-rv="0.75">0.75x</button>
+        <button class="rate-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-rv="0.85">0.85x</button>
+        <button class="rate-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-rv="1.0">1.0x</button>
+        <button class="rate-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-rv="1.15">1.15x</button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <div class="text-[10px] tracking-[.2em] uppercase text-ink-50 mb-1.5">影子跟读连播 Repeat Loop</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button class="loop-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-lv="1">1x 单遍</button>
+        <button class="loop-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-lv="2">2x 连读</button>
+        <button class="loop-opt touch-min py-2 hairline rounded-lg text-xs tabular" data-lv="3">3x 磨耳</button>
+      </div>
+    </div>
+
+    <!-- 影子跟读回声对比录制器 -->
+    <div class="mt-4 rounded-xl border border-gold-soft bg-silk p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold text-velvet">影子跟读对比实验室（Safari 麦克风）</span>
+        <span id="echoStatus" class="text-[11px] text-ink-50">待机</span>
+      </div>
+      <p id="echoTargetText" class="font-display italic text-base text-ink">“Pervasive algorithms warrant rigorous ethical scrutiny.”</p>
+      <div class="flex flex-wrap gap-2">
+        <button id="auditionBtn" class="touch-min flex-1 px-3 py-2 bg-pine text-alabaster rounded-lg text-xs inline-flex items-center justify-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i>1. 听示范</button>
+        <button id="echoRecBtn" class="touch-min flex-1 px-3 py-2 bg-velvet text-alabaster rounded-lg text-xs inline-flex items-center justify-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i><span id="echoRecLabel">2. 录我跟读</span></button>
+        <button id="echoPlayBtn" disabled class="touch-min px-3 py-2 hairline rounded-lg text-xs text-ink-65 disabled:opacity-40">回放对比</button>
+      </div>
+    </div>
+
+    <p class="mt-3 text-[11px] leading-[1.6] text-ink-50">
+      <strong>小技巧：</strong>卡片内任何英文例句皆支持<strong>点击单个单词</strong>即点即读！如需地铁完全离线超清人声，请在 iPhone <strong>设置 → 辅助功能 → 朗读内容 → 声音 → 英语</strong> 下载免费的 <strong>Ava (增强)</strong> 或 <strong>Daniel (增强)</strong>。
+    </p>
+  </div>
+</div>
+
+<!-- iPhone Safari 添加主屏幕 + 跨容器迁移模态 -->
+<div id="appEntryModal" class="fixed inset-0 z-75 hidden items-end sm:items-center justify-center sm:p-4">
+  <div class="absolute inset-0 bg-ink-dim backdrop-blur-md" data-close="appEntry"></div>
+  <div class="relative bg-alabaster hairline rounded-t-2xl sm:rounded-xl max-w-md w-full p-6 shadow-2xl">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-[9.5px] tracking-[.25em] uppercase text-gold font-semibold">IPHONE 17 PRO · APP MODE</div>
+        <h3 class="font-serifzh font-semibold text-lg mt-0.5">像独立 App 一样固定到桌面</h3>
+      </div>
+      <button id="closeAppEntry" class="w-9 h-9 flex items-center justify-center hairline rounded-full text-ink-50" aria-label="关闭"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <p class="text-xs text-ink-65 mt-2 leading-[1.65]">打开 Safari 底部 <strong>分享图标 → 添加到主屏幕</strong>，即可获得无浏览器地址栏的独立 App 体验并支持完全离线刷题。下方迁移码可在 Safari 与桌面 App 之间秒级同步进度。</p>
+    <div class="mt-3 flex gap-2">
+      <button id="copyPageUrlBtn" class="touch-min flex-1 px-4 py-2 bg-pine text-alabaster text-xs rounded-lg">复制当前网址去 Safari 打开</button>
+    </div>
+    <div class="mt-4 pt-3 ht space-y-2">
+      <div class="text-[10px] tracking-[.22em] uppercase text-gold font-semibold">进度迁移码 Export / Import</div>
+      <div class="flex gap-2">
+        <button id="exportCodeBtn" class="touch-min flex-1 py-2 hairline rounded-lg text-xs text-pine font-medium">导出并复制迁移码</button>
+        <button id="importCodeBtn" class="touch-min flex-1 py-2 hairline rounded-lg text-xs text-velvet font-medium">导入下方迁移码</button>
+      </div>
+      <input id="transferCodeInput" placeholder="粘贴 CET6-... 进度迁移码" class="touch-min w-full px-3 py-2 text-xs bg-silk hairline rounded-lg">
+    </div>
+  </div>
+</div>
+
+<!-- 隐蔽伊登题献浮层 -->
+<div id="idunModal" class="fixed inset-0 z-90 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-obsidian-soft backdrop-blur-md" data-close="idun"></div>
+  <div class="relative bg-silk border border-gold-soft max-w-md w-full p-7 shadow-2xl text-center rounded-xl">
+    <img src="./assets/golden-apple-crest.jpg" onerror="this.style.display='none'" alt="Golden Apple" class="w-12 h-12 mx-auto rounded-full object-cover border border-gold">
+    <div class="mt-3 text-[9.5px] tracking-[.32em] uppercase text-gold font-semibold">GOLDEN APPLES OF RENEWAL</div>
+    <h3 class="mt-1 font-display italic text-[34px] text-velvet font-semibold leading-none">For Idun</h3>
+    <div class="mt-3 flex justify-center gap-4 text-[11px] tracking-[.2em] uppercase text-ink-65">
+      <span><strong class="text-gold">I</strong>ntensive</span>
+      <span><strong class="text-gold">D</strong>eep</span>
+      <span><strong class="text-gold">U</strong>nified</span>
+      <span><strong class="text-gold">N</strong>uanced</span>
+    </div>
+    <div class="ht my-4"></div>
+    <p class="font-display italic text-[17px] leading-[1.65] text-ink-80">
+      “In Norse myth, Iðunn guards the golden apples that keep clarity and vitality unwithering. May this December bring you unhurried focus, radiant grace, and an effortless 600+.”
+    </p>
+    <p class="mt-3 text-xs leading-[1.7] text-ink-65">
+      愿这方植物典藏沙龙，陪你度过每一个笃定且热烈的备考夜晚。十二月考场，陆佰之上，从容折桂。
+    </p>
+    <div class="mt-5">
+      <button id="closeIdunBtn" class="touch-min px-6 py-2.5 bg-velvet text-alabaster text-xs tracking-[.2em] uppercase rounded-full">收好这枚金苹果</button>
+    </div>
+  </div>
+</div>
+
+<script src="./cet6-data.js"></script>
+<script>
+/* ═════════════ 0. PWA 注册与矢量图标 / 彩带引擎 ═════════════ */
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
+}
+const SVG_PATHS={
+  'volume-2':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  'volume-x':'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
+  'rotate-ccw':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  'smartphone':'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+  'plus':'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  'check':'<path d="M20 6 9 17l-5-5"/>',
+  'play':'<polygon points="6 3 20 12 6 21 6 3"/>',
+  'pause':'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+  'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  'mic':'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>',
+  'x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+};
+function icons(){
+  document.querySelectorAll('i[data-lucide]').forEach(el=>{
+    const name=el.getAttribute('data-lucide'),paths=SVG_PATHS[name];
+    if(!paths)return;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');
+    svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');
+    svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+    svg.setAttribute('class',el.getAttribute('class')||'w-4 h-4');
+    svg.innerHTML=paths;el.replaceWith(svg);
+  });
+}
+function celebrate(){
+  try{
+    const cv=document.createElement('canvas');
+    cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+    document.body.appendChild(cv);
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const w=cv.width=window.innerWidth*dpr,h=cv.height=window.innerHeight*dpr,ctx=cv.getContext('2d');
+    const cols=['#1B5343','#6D283A','#D4AF6A','#EAE4DA'];
+    const ps=Array.from({length:84},(_,i)=>({x:w*(0.15+Math.random()*0.7),y:h*0.58,vx:(Math.random()-0.5)*14*dpr,vy:-(8+Math.random()*13)*dpr,sz:(5+Math.random()*6)*dpr,c:cols[i%cols.length],r:Math.random()*6.28,vr:(Math.random()-0.5)*0.22}));
+    const t0=performance.now();
+    (function step(now){
+      const dt=(now-t0)/2100;if(dt>=1){cv.remove();return;}
+      ctx.clearRect(0,0,w,h);ctx.globalAlpha=Math.max(0,1-dt);
+      for(const p of ps){p.vy+=0.42*dpr;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.sz/2,-p.sz*0.35,p.sz,p.sz*0.7);ctx.restore();}
+      requestAnimationFrame(step);
+    })(performance.now());
+  }catch(e){}
+}
+
+/* ═════════════ 1. 状态与基础设施 ═════════════ */
+const D=window.CET6_DATA;
+const memStore={};
+const store={
+  get(k,f){try{const v=localStorage.getItem('cet6v2_'+k);return v==null?f:JSON.parse(v);}catch(e){return k in memStore?memStore[k]:f;}},
+  set(k,v){memStore[k]=v;try{localStorage.setItem('cet6v2_'+k,JSON.stringify(v));}catch(e){}}
+};
+const S={
+  xp:store.get('xp',0),
+  mastered:store.get('mastered',[]),
+  custom:store.get('custom',[]),
+  sliders:store.get('sliders',{l:180,r:175,w:140}),
+  stages:store.get('stages',{}),
+  gamesDone:store.get('gamesDone',{}),
+  sound:store.get('sound',true),
+  rate:store.get('rate',1.0),
+  accent:store.get('accent','US'),
+  loopCount:store.get('loopCount',1),
+  showScript:store.get('showScript',false),
+  scratch:store.get('scratch',''),
+  idunFound:store.get('idunFound',false)
+};
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escAttr(s){return String(s||'').replace(/"/g,'&quot;').replace(/[\r\n]+/g,' ');}
+function toast(msg,kind='ok'){
+  const el=document.createElement('div');
+  el.className='px-4 py-2.5 rounded-full text-xs shadow-luxury border '+
+    (kind==='warn'?'bg-obsidian text-sand border-terra':kind==='info'?'bg-alabaster text-ink border-gold-soft':'bg-obsidian text-sand border-gold');
+  el.textContent=msg;
+  $('toasts').appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),320);},2600);
+}
+
+/* —— 声效与三源高清朗读引擎 (Youdao -> DictionaryAPI -> Ranked Neural TTS) —— */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,delay,dur,type,vol){const c=ac();if(!c||!S.sound)return;try{const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;const t=c.currentTime+delay;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.055,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05);}catch(e){}}
+function chime(k){if(k==='correct'){tone(659,0,.15);tone(988,.09,.24);}else if(k==='wrong'){tone(196,0,.22,'triangle',.05);}else if(k==='flip'){tone(1318,0,.05,'sine',.025);}else if(k==='done'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.11,.28,'sine',.055));}}
+
+let voiceCache=null,dictAudio=null,dictTimer=null,loopTimer=null,ttsWatchdog=null,ttsDelayTimer=null;
+const dictApiCache=new Map();
+const NOVELTY_RE=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Jester|Organ|Trinoids|Whisper|Zarvox|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Compact/i;
+const PREMIER_US_RE=/Ava|Zoe|Nicky|Aaron|Allison|Susan|Aria|Jenny|Samantha|Google US/i;
+const PREMIER_UK_RE=/Daniel|Serena|Kate|Arthur|Oliver|Stephanie|Ryan|Libby|Google UK/i;
+
+function scoreVoice(v,accent){
+  const lang=(v.lang||'').toLowerCase().replace('_','-');
+  const want=accent==='UK'?'en-gb':'en-us';
+  let sc=0;
+  if(lang===want)sc+=220;else if(lang.startsWith('en-'))sc+=60;else return -999;
+  const n=v.name||'';
+  if(/premium|neural|natural|online/i.test(n))sc+=150;
+  if(/enhanced|siri/i.test(n))sc+=110;
+  if(accent==='UK'?PREMIER_UK_RE.test(n):PREMIER_US_RE.test(n))sc+=70;
+  if(NOVELTY_RE.test(n))sc-=140;
+  if(v.default)sc+=10;
+  return sc;
+}
+function pickBestVoice(){
+  try{
+    if(!('speechSynthesis' in window))return null;
+    const vs=speechSynthesis.getVoices();if(!vs||!vs.length)return null;
+    const ranked=vs.map(v=>({v,s:scoreVoice(v,S.accent)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+    voiceCache=ranked.length?ranked[0].v:null;
+    const det=$('detectedVoiceName');
+    if(det)det.textContent=voiceCache?(voiceCache.name+' ('+voiceCache.lang+')'):'系统默认英语语音';
+    return voiceCache;
+  }catch(e){return null;}
+}
+if('speechSynthesis' in window){pickBestVoice();try{speechSynthesis.onvoiceschanged=pickBestVoice;}catch(e){}}
+
+function stopSpeechQueues(){
+  clearTimeout(dictTimer);dictTimer=null;clearTimeout(loopTimer);loopTimer=null;
+  clearTimeout(ttsDelayTimer);ttsDelayTimer=null;clearInterval(ttsWatchdog);ttsWatchdog=null;
+  if(dictAudio){try{dictAudio.pause();dictAudio.src='';}catch(e){}dictAudio=null;}
+  if('speechSynthesis' in window){try{speechSynthesis.cancel();}catch(e){}}
+}
+
+function speakTTS(cleanText,remainingLoops){
+  if(window.AndroidTTS&&typeof window.AndroidTTS.speak==='function'){
+    try{window.AndroidTTS.speak(cleanText,S.rate||1.0);return;}catch(e){}
+  }
+  if(!('speechSynthesis' in window))return;
+  const chosen=pickBestVoice();
+  ttsDelayTimer=setTimeout(()=>{
+    try{
+      const u=new SpeechSynthesisUtterance(cleanText);
+      u.lang=S.accent==='UK'?'en-GB':'en-US';
+      u.rate=S.rate||1.0;u.pitch=1.0;u.volume=1.0;
+      if(chosen)u.voice=chosen;
+      u.onend=()=>{
+        clearInterval(ttsWatchdog);ttsWatchdog=null;
+        if(remainingLoops>1){
+          loopTimer=setTimeout(()=>speak(cleanText,remainingLoops-1),650);
+        }
+      };
+      u.onerror=()=>{clearInterval(ttsWatchdog);ttsWatchdog=null;};
+      clearInterval(ttsWatchdog);
+      ttsWatchdog=setInterval(()=>{
+        try{
+          if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume();}
+          else if(!speechSynthesis.speaking){clearInterval(ttsWatchdog);ttsWatchdog=null;}
+        }catch(e){clearInterval(ttsWatchdog);ttsWatchdog=null;}
+      },4200);
+      speechSynthesis.speak(u);
+    }catch(e){}
+  },35);
+}
+
+async function resolveDictApiUrl(singleWord,accent){
+  const key=singleWord.toLowerCase();
+  if(dictApiCache.has(key))return dictApiCache.get(key);
+  try{
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),1100);
+    const res=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(key),{signal:ctrl.signal});
+    clearTimeout(tid);
+    if(!res.ok){dictApiCache.set(key,null);return null;}
+    const data=await res.json();
+    const ph=(data&&data[0]&&data[0].phonetics)||[];
+    const wantTag=accent==='UK'?'-uk.mp3':'-us.mp3';
+    const picked=ph.find(p=>p.audio&&p.audio.includes(wantTag))||ph.find(p=>p.audio&&p.audio.endsWith('.mp3'));
+    const url=picked?picked.audio:null;
+    dictApiCache.set(key,url);
+    return url;
+  }catch(e){return null;}
+}
+
+function playUrlWithFallback(url,onFail,remainingLoops,cleanText){
+  const a=new Audio(url);
+  dictAudio=a;
+  let done=false;
+  const fail=()=>{if(done)return;done=true;clearTimeout(dictTimer);dictTimer=null;onFail();};
+  dictTimer=setTimeout(fail,1200);
+  a.playbackRate=Math.min(1.3,Math.max(0.75,S.rate||1.0));
+  a.oncanplaythrough=()=>{clearTimeout(dictTimer);dictTimer=null;};
+  a.onended=()=>{
+    if(done)return;done=true;clearTimeout(dictTimer);dictTimer=null;
+    if(remainingLoops>1){
+      loopTimer=setTimeout(()=>speak(cleanText,remainingLoops-1),650);
+    }
+  };
+  a.onerror=fail;
+  a.play().catch(fail);
+}
+
+function speak(rawText,forceLoops=null){
+  ac();
+  if(!S.sound){toast('当前为静音模式，请先点亮顶栏声音按钮','warn');return;}
+  const clean=String(rawText||'').replace(/↔/g,' versus ').replace(/[·]/g,'').replace(/\s+/g,' ').trim();
+  if(!clean)return;
+  const loops=forceLoops==null?(S.loopCount||1):forceLoops;
+  if(forceLoops==null)stopSpeechQueues();
+
+  const words=clean.split(/\s+/);
+  const canNet=!window.AndroidTTS && words.length<=4 && /^[A-Za-z\s'\-.,]+$/.test(clean) && navigator.onLine!==false && location.protocol!=='file:';
+  if(canNet){
+    const ydType=S.accent==='UK'?1:2;
+    const ydUrl='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(clean)+'&type='+ydType;
+    playUrlWithFallback(ydUrl,async ()=>{
+      if(words.length===1){
+        const dUrl=await resolveDictApiUrl(words[0].replace(/[^A-Za-z'-]/g,''),S.accent);
+        if(dUrl){
+          playUrlWithFallback(dUrl,()=>speakTTS(clean,loops),loops,clean);
+          return;
+        }
+      }
+      speakTTS(clean,loops);
+    },loops,clean);
+  }else{
+    speakTTS(clean,loops);
+  }
+}
+
+/* —— 逐词可点朗读渲染器 —— */
+function renderInteractiveSentence(sentence){
+  return escHtml(sentence).replace(/([A-Za-z][A-Za-z'\-’]*)/g,(m)=>{
+    const wordClean=m.replace(/’/g,"'");
+    return `<button type="button" class="word-tok" data-act="speak-word" data-txt="${escAttr(wordClean)}" title="轻点听单词发音">${m}</button>`;
+  });
+}
+
+/* ═════════════ 2. 顶部星图与 XP 刷新 ═════════════ */
+function paintXP(){
+  $('xpVal').textContent=S.xp;
+  const rank=S.xp>=2400?'陆佰首席':S.xp>=1400?'翡翠高阶':S.xp>=750?'丝绒精研':S.xp>=250?'山茶进阶':'山茶见习生';
+  $('rankText').textContent=rank;
+  $('crestBadge').textContent=rank+'徽章';
+  drawConstellation();
+}
+function addXP(n){S.xp+=n;store.set('xp',S.xp);paintXP();}
+
+function drawConstellation(){
+  const lexPct=Math.min(1,S.mastered.length/Math.max(1,D.WORDS.length));
+  const stagePct=Math.min(1,Object.keys(S.stages).filter(k=>S.stages[k]).length/D.STAGES.length);
+  const gamePct=Math.min(1,Object.keys(S.gamesDone).filter(k=>S.gamesDone[k]).length/5);
+  const lawPct=S.xp>0?Math.min(1,0.35+(S.xp/1800)*0.65):0.2;
+  const warPct=Math.min(1,((S.sliders.l+S.sliders.r+S.sliders.w)/600));
+  const vals=[lexPct,stagePct,gamePct,lawPct,warPct];
+  const labels=['词库90','八阶试','反应练','法则卷','算分战'];
+  const pts=[[32,110],[96,52],[150,104],[204,44],[268,108]];
+
+  let lines='',nodes='';
+  for(let i=0;i<pts.length-1;i++){
+    const lit=(vals[i]+vals[i+1])/2>=0.4;
+    lines+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i+1][0]}" y2="${pts[i+1][1]}" stroke="${lit?'#B58B4C':'rgba(27,34,44,.14)'}" stroke-width="${lit?2.2:1.2}" ${lit?'':'stroke-dasharray="4 4"'}/>`;
+  }
+  pts.forEach((p,i)=>{
+    const pct=Math.round(vals[i]*100);
+    const col=pct>=70?'#1B5343':pct>=30?'#6D283A':'#B58B4C';
+    const r=pct>=70?13:10;
+    nodes+=`<g><circle cx="${p[0]}" cy="${p[1]}" r="${r+6}" fill="${col}" opacity=".12"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#FFFFFF" stroke="${col}" stroke-width="2"/><text x="${p[0]}" y="${p[1]+3.5}" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="${col}" font-weight="bold">${pct}%</text></g>`;
+  });
+  $('constellationSvg').innerHTML=`<path d="M22,126 Q150,10 278,124" fill="none" stroke="rgba(181,139,76,.18)" stroke-width="1"/>${lines}${nodes}`;
+  $('constellationLegend').innerHTML=labels.map((lb,i)=>`<div><div class="font-medium text-ink">${lb}</div><div class="text-gold">${Math.round(vals[i]*100)}%</div></div>`).join('');
+}
+
+/* ═════════════ 3. 词 · 90词与词根工坊 ═══════════ */
+let curTheme='全部精选',onlyUnm=false;
+function allCards(){return S.custom.concat(D.WORDS);}
+function renderChips(){
+  $('themeChips').innerHTML=D.THEMES.map(t=>`<button class="chip-t ${curTheme===t?'chip-velvet':''}" data-th="${escAttr(t)}">${escHtml(t)}</button>`).join('');
+}
+function renderCards(){
+  const q=($('lexSearch').value||'').trim().toLowerCase();
+  const list=allCards();
+  const mSet=new Set(S.mastered);
+  $('masterStat').textContent=list.filter(c=>mSet.has(c.id)).length+' / '+list.length;
+  const shown=list.filter(c=>{
+    const thOk=curTheme==='全部精选'?true:curTheme==='我的薄弱词'?!!c.custom:c.theme===curTheme;
+    const qOk=!q||c.w.toLowerCase().includes(q)||c.zh.toLowerCase().includes(q)||(c.syn||[]).some(s=>s.toLowerCase().includes(q))||(c.trap||'').toLowerCase().includes(q);
+    const uOk=!onlyUnm||!mSet.has(c.id);
+    return thOk&&qOk&&uOk;
+  });
+  if(!shown.length){
+    $('wordGrid').innerHTML=`<div class="col-span-full bg-alabaster hairline rounded-xl p-6 text-center text-xs text-ink-50">${curTheme==='我的薄弱词'?'私人薄弱词库暂时为空，点击右上角即可随手录入。':'没有找到符合条件的词卡，可清空搜索词再试。'}</div>`;
+    return;
+  }
+  $('wordGrid').innerHTML=shown.map(c=>{
+    const isM=mSet.has(c.id);
+    return `<div class="flip-scene">
+      <div class="flip-inner card-hover ${isM?'border border-pine':''}" data-cid="${c.id}">
+        <div class="flip-face flip-front bg-alabaster hairline p-5 flex flex-col justify-between" style="min-height:282px">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-trav text-[10.5px] text-velvet font-medium">${escHtml(c.theme)}</span>
+              <span class="text-[10.5px] text-ink-50 font-medium">${escHtml(c.pos||'acad.')}</span>
+            </div>
+            <h3 class="mt-3 font-display font-semibold text-[28px] leading-tight text-ink">${escHtml(c.w)}</h3>
+            <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-ink-50 italic">${escHtml(c.ipa||'')}</span>
+              ${c.syl?`<span class="px-2 py-0.5 rounded-full bg-gold-soft text-velvet text-[10.5px] font-medium">${escHtml(c.syl)}</span>`:''}
+            </div>
+            ${c.liaison?`<p class="mt-2.5 text-[11px] text-pine bg-pine-soft px-2.5 py-1.5 rounded-md">${escHtml(c.liaison)}</p>`:''}
+          </div>
+          <div class="pt-3 ht flex items-center justify-between gap-2 mt-3">
+            <button type="button" data-act="speak" data-txt="${escAttr(c.w)}" class="touch-min px-3 py-1.5 rounded-full bg-pine text-alabaster text-xs inline-flex items-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i>原声发音</button>
+            <div class="flex items-center gap-2">
+              ${isM?'<span class="text-[11px] text-pine font-semibold">✓ 已掌握</span>':''}
+              <span class="text-[11px] text-gold font-medium">轻触翻面 →</span>
+            </div>
+          </div>
+        </div>
+        <div class="flip-face flip-back bg-silk border border-gold-soft p-5 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-display font-semibold text-lg text-pine">${escHtml(c.w)}</div>
+                <div class="font-serifzh font-semibold text-sm text-ink mt-0.5">${escHtml(c.zh)}</div>
+              </div>
+              ${c.custom?`<button type="button" data-act="delcustom" data-id="${c.id}" class="text-[11px] text-terra px-2 py-1">移除</button>`:''}
+            </div>
+            ${c.syn&&c.syn.length?`<div class="flex flex-wrap gap-1">${c.syn.map(s=>`<button type="button" data-act="speak" data-txt="${escAttr(s)}" class="px-2 py-0.5 rounded-full bg-gold-soft border border-gold-soft text-[11px] text-ink">↔ ${escHtml(s)}</button>`).join('')}</div>`:''}
+            ${c.col?`<div class="text-[11px] text-ink-65"><strong>高频搭配：</strong>${escHtml(c.col)}</div>`:''}
+            <div class="p-2.5 rounded-lg bg-terra-soft border border-terra text-[11.5px] text-terra leading-[1.6]">${escHtml(c.trap||'注意上下文词性。')}</div>
+            ${c.ex?`<div class="p-2.5 rounded-lg bg-alabaster hairline text-[13.5px] leading-[1.6] font-display text-ink">
+              <div>${renderInteractiveSentence(c.ex)}</div>
+              <div class="mt-1.5 flex items-center justify-between text-[10.5px] font-sans text-ink-50">
+                <span>点击句中任意单词可单听</span>
+                <button type="button" data-act="speak" data-txt="${escAttr(c.ex)}" class="text-pine font-semibold">▶ 整句跟读</button>
+              </div>
+            </div>`:''}
+          </div>
+          <div class="pt-3 flex items-center justify-between gap-2">
+            <button type="button" data-act="master" data-id="${c.id}" class="touch-min px-3.5 py-1.5 rounded-full text-xs font-medium ${isM?'bg-trav text-ink':'bg-pine text-alabaster'}">${isM?'已掌握 · 取消':'标记掌握 +5 XP'}</button>
+            <span class="text-[11px] text-ink-50">点空白翻回</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  icons();
+}
+
+$('wordGrid').addEventListener('click',e=>{
+  if(e.target.closest('[data-act]'))return;
+  const inn=e.target.closest('.flip-inner');
+  if(inn){inn.classList.toggle('flipped');chime('flip');}
+});
+$('themeChips').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;curTheme=b.dataset.th;renderChips();renderCards();});
+$('lexSearch').addEventListener('input',renderCards);
+$('unmasteredBtn').addEventListener('click',()=>{onlyUnm=!onlyUnm;$('unmasteredBtn').classList.toggle('bg-gold-soft',onlyUnm);renderCards();});
+$('openCustomBtn').addEventListener('click',()=>$('customForm').classList.toggle('hidden'));
+$('cwCancel').addEventListener('click',()=>$('customForm').classList.add('hidden'));
+$('cwSave').addEventListener('click',()=>{
+  const w=$('cwTerm').value.trim(),zh=$('cwZh').value.trim(),ex=$('cwEx').value.trim();
+  if(!w||!zh){toast('请填写英文词块与中文释义','warn');return;}
+  S.custom.unshift({id:'cw_'+Date.now(),theme:'我的薄弱词',w,ipa:'个人词块',syl:'',pos:'custom',zh,trap:'私人错词本归档，考前最后重点扫读。',ex,custom:true});
+  store.set('custom',S.custom);
+  $('cwTerm').value=$('cwZh').value=$('cwEx').value='';$('customForm').classList.add('hidden');
+  curTheme='我的薄弱词';renderChips();renderCards();addXP(5);toast('薄弱词卡已归档 +5 XP');
+});
+
+/* ═════════════ 4. 试 · 八阶全真考核 (含 Section A 15选10 & Section B 段落匹配) ═════════════ */
+const STAGES=D.STAGES;
+const STG={si:0,qi:0,ok:0,clozeAnswers:{},activeBlank:1,clozePosFilter:'ALL',clozeSubmitted:false,paraAnswers:{},paraCueSpot:false,paraSubmitted:false};
+
+function paintStepper(){
+  $('stepper').innerHTML=STAGES.map((s,i)=>{
+    const done=!!S.stages[s.id],cur=i===STG.si;
+    return `<button class="touch-min shrink-0 px-3.5 py-2 rounded-full border text-xs flex items-center gap-1.5 transition ${cur?'bg-pine text-alabaster border-pine':done?'bg-gold-soft border-gold text-velvet font-medium':'bg-alabaster hairline text-ink-65'}" data-si="${i}">
+      <span class="tabular font-display font-semibold">${i+1}.</span>
+      <span>${escHtml(s.name)}</span>
+      ${done?'<i data-lucide="check" class="w-3 h-3"></i>':''}
+    </button>`;
+  }).join('');
+  icons();
+}
+
+function openStage(si){
+  STG.si=si;STG.qi=0;STG.ok=0;
+  STG.clozeAnswers={};STG.activeBlank=1;STG.clozePosFilter='ALL';STG.clozeSubmitted=false;
+  STG.paraAnswers={};STG.paraSubmitted=false;
+  paintStepper();
+  const st=STAGES[si];
+  $('stageBox').innerHTML=`<div class="bg-alabaster hairline rounded-xl p-5 md:p-7 shadow-luxury">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-velvet-soft text-velvet text-[10.5px] font-semibold">${escHtml(st.weight)}</span>
+        <h3 class="font-serifzh font-semibold text-lg mt-2 text-ink">Stage 0${si+1} · ${escHtml(st.name)}</h3>
+        <p class="text-xs text-ink-65 mt-1">${escHtml(st.desc)}</p>
+      </div>
+      <div class="p-3 rounded-lg bg-pine-soft text-[11.5px] text-pine max-w-sm"><strong>名师心法：</strong>${escHtml(st.tip)}</div>
+    </div>
+    <div class="ht my-4"></div>
+    <div id="stageBody"></div>
+  </div>`;
+  renderStageBody();
+}
+
+function renderBankedCloze(){
+  const st=STAGES[STG.si],c=st.cloze,body=$('stageBody');
+  const usedIds=new Set(Object.values(STG.clozeAnswers));
+  const posList=['ALL','adj.','v.','n.','adv.'];
+  const filteredBank=c.bank.filter(b=>STG.clozePosFilter==='ALL'||b.pos===STG.clozePosFilter);
+  const articleHtml=c.segments.map(seg=>{
+    if(typeof seg==='string')return escHtml(seg);
+    const chosenId=STG.clozeAnswers[seg.blank];
+    const chosenWord=chosenId?c.bank.find(x=>x.id===chosenId).word:`空 ${seg.blank}`;
+    let cls='cloze-slot';
+    if(!STG.clozeSubmitted&&STG.activeBlank===seg.blank)cls+=' active';
+    if(STG.clozeSubmitted)cls+=(chosenId===seg.ans?' ok':' bad');
+    return `<button type="button" class="${cls}" data-blank="${seg.blank}">${chosenId?`${seg.blank}. ${escHtml(chosenWord)}`:`[${seg.blank}]`}</button>`;
+  }).join('');
+
+  body.innerHTML=`
+    <div class="font-display italic font-semibold text-lg text-velvet mb-2">${escHtml(c.title)}</div>
+    <div class="p-4 rounded-xl bg-silk hairline font-display text-[17px] leading-[2.05] text-ink">${articleHtml}</div>
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-1.5" id="clozePosBar">
+        ${posList.map(p=>`<button type="button" data-pos="${p}" class="chip-t ${STG.clozePosFilter===p?'chip-velvet':''}">${p==='ALL'?'全部 15 词':p}</button>`).join('')}
+      </div>
+      <div class="text-xs text-ink-50 tabular">当前待填：第 ${STG.activeBlank} 空 · 已填 ${usedIds.size}/10</div>
+    </div>
+    <div class="mt-3 flex flex-wrap gap-2" id="clozeBank">
+      ${filteredBank.map(b=>{
+        const used=usedIds.has(b.id);
+        return `<button type="button" ${STG.clozeSubmitted||used?'disabled':''} data-bid="${b.id}" class="chip-t">
+          <strong class="text-velvet mr-1">${b.id}.</strong><span>${escHtml(b.word)}</span><span class="ml-1 text-[10.5px] text-ink-50">(${b.pos})</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="mt-4 flex gap-2 justify-end">
+      ${!STG.clozeSubmitted?`<button id="clozeClearBtn" class="touch-min px-4 py-2 hairline rounded-full text-xs">清空重置</button>
+        <button id="clozeSubmitBtn" class="touch-min px-5 py-2 bg-pine text-alabaster rounded-full text-xs font-medium">提交批改 15 选 10</button>`:''}
+    </div>
+    <div id="clozeFb" class="mt-4"></div>`;
+
+  body.querySelectorAll('[data-blank]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(STG.clozeSubmitted)return;
+    const bNo=+btn.dataset.blank;
+    if(STG.activeBlank===bNo&&STG.clozeAnswers[bNo]){delete STG.clozeAnswers[bNo];}
+    else{STG.activeBlank=bNo;}
+    renderBankedCloze();
+  }));
+  $('clozePosBar').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(!b)return;STG.clozePosFilter=b.dataset.pos;renderBankedCloze();});
+  $('clozeBank').addEventListener('click',e=>{
+    const b=e.target.closest('[data-bid]');if(!b||b.disabled)return;
+    STG.clozeAnswers[STG.activeBlank]=b.dataset.bid;
+    for(let next=1;next<=10;next++){if(!STG.clozeAnswers[next]){STG.activeBlank=next;break;}}
+    chime('flip');renderBankedCloze();
+  });
+  if(!STG.clozeSubmitted){
+    $('clozeClearBtn').addEventListener('click',()=>{STG.clozeAnswers={};STG.activeBlank=1;renderBankedCloze();});
+    $('clozeSubmitBtn').addEventListener('click',()=>{
+      let score=0;
+      const blanks=c.segments.filter(s=>typeof s==='object');
+      const notes=blanks.map(seg=>{
+        const picked=STG.clozeAnswers[seg.blank];
+        const ok=picked===seg.ans;if(ok)score++;
+        const ansItem=c.bank.find(x=>x.id===seg.ans);
+        return `<div class="p-2.5 rounded-lg ${ok?'bg-pine-soft text-pine':'bg-terra-soft text-terra'} text-xs"><strong>第 ${seg.blank} 空：</strong>正解 ${ansItem.id}. ${ansItem.word}（${ansItem.zh}）—— ${escHtml(seg.note)}</div>`;
+      }).join('');
+      STG.ok=score;STG.clozeSubmitted=true;
+      const pass=score>=st.pass;
+      if(pass){if(!S.stages[st.id]){S.stages[st.id]=true;store.set('stages',S.stages);addXP(40);}chime('done');celebrate();toast(`15选10 命中 ${score}/10（约 ${(score*3.55).toFixed(1)}/35.5分）`);}
+      else{chime('wrong');toast(`命中 ${score}/10，建议看解析再刷一轮`,'warn');}
+      paintStepper();renderBankedCloze();
+      $('clozeFb').innerHTML=`<div class="space-y-2">${notes}</div><div class="mt-4 flex gap-2 justify-end">
+        <button id="clozeRetry" class="touch-min px-4 py-2 hairline rounded-full text-xs">重做此篇</button>
+        <button id="clozeNextStage" class="touch-min px-5 py-2 bg-pine text-alabaster rounded-full text-xs">进入下一阶</button></div>`;
+      $('clozeRetry').addEventListener('click',()=>openStage(STG.si));
+      $('clozeNextStage').addEventListener('click',()=>openStage(STG.si+1));
+    });
+  }
+}
+
+function highlightCues(text){
+  if(!STG.paraCueSpot)return escHtml(text);
+  return escHtml(text).replace(/\b(\d{2,4}|However|Rather than|Suzhou|Open Atelier|Critics|Economists|Universities|14|2022)\b/g,'<span class="cue-mark">$1</span>');
+}
+
+function renderParaMatch(){
+  const st=STAGES[STG.si],m=st.matchData,body=$('stageBody');
+  const labels=m.paragraphs.map(p=>p.label);
+  body.innerHTML=`
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="font-display italic font-semibold text-lg text-velvet">${escHtml(m.title)}</div>
+      <button id="cueSpotBtn" class="touch-min px-3.5 py-1.5 rounded-full border text-xs ${STG.paraCueSpot?'bg-velvet text-alabaster border-velvet':'border-gold text-velvet'}">${STG.paraCueSpot?'关闭路标词高亮':'开启扫读路标高亮'}</button>
+    </div>
+    <div class="space-y-2.5">
+      ${m.paragraphs.map(p=>`<div class="p-3.5 rounded-xl bg-silk hairline text-[14px] font-display leading-[1.7] text-ink">
+        <span class="inline-block w-6 text-center font-bold text-velvet mr-1">[${p.label}]</span>${highlightCues(p.text)}
+      </div>`).join('')}
+    </div>
+    <div class="mt-5 space-y-3" id="paraQs">
+      ${m.statements.map((s,idx)=>{
+        const chosen=STG.paraAnswers[idx];
+        const graded=STG.paraSubmitted;
+        const ok=graded&&chosen===s.ans;
+        return `<div class="p-3.5 rounded-xl bg-trav-soft hairline space-y-2">
+          <div class="text-[13.5px] font-medium text-ink">${escHtml(s.q)}</div>
+          <div class="flex flex-wrap gap-1.5">${labels.map(lb=>`<button type="button" ${graded?'disabled':''} data-pq="${idx}" data-lb="${lb}" class="chip-t ${chosen===lb?(graded?(lb===s.ans?'chip-ok':'chip-bad'):'chip-velvet'):(graded&&lb===s.ans?'chip-ok':'')}">${lb}</button>`).join('')}</div>
+          ${graded?`<div class="text-xs ${ok?'text-pine':'text-terra'}">${ok?'✓ 定位精准':'✗ 错选 · 正解 '+s.ans} —— ${escHtml(s.note)}</div>`:''}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="mt-4 flex justify-end gap-2">
+      ${!STG.paraSubmitted?`<button id="paraSubmitBtn" class="touch-min px-5 py-2 bg-pine text-alabaster rounded-full text-xs font-medium">提交匹配评分 (7.1分/题)</button>`:
+        `<button id="paraRetry" class="touch-min px-4 py-2 hairline rounded-full text-xs">重刷此篇</button>
+         <button id="paraNext" class="touch-min px-5 py-2 bg-pine text-alabaster rounded-full text-xs">进入下一阶</button>`}
+    </div>`;
+
+  $('cueSpotBtn').addEventListener('click',()=>{STG.paraCueSpot=!STG.paraCueSpot;renderParaMatch();});
+  if(!STG.paraSubmitted){
+    $('paraQs').addEventListener('click',e=>{
+      const b=e.target.closest('[data-pq]');if(!b)return;
+      STG.paraAnswers[+b.dataset.pq]=b.dataset.lb;chime('flip');renderParaMatch();
+    });
+    $('paraSubmitBtn').addEventListener('click',()=>{
+      let score=0;
+      m.statements.forEach((s,i)=>{if(STG.paraAnswers[i]===s.ans)score++;});
+      STG.ok=score;STG.paraSubmitted=true;
+      if(score>=st.pass){if(!S.stages[st.id]){S.stages[st.id]=true;store.set('stages',S.stages);addXP(40);}chime('done');celebrate();toast(`段落匹配命中 ${score}/${m.statements.length} 题`);}
+      else{chime('wrong');toast(`匹配命中 ${score}/${m.statements.length}，看路标定位解析`,'warn');}
+      paintStepper();renderParaMatch();
+    });
+  }else{
+    $('paraRetry').addEventListener('click',()=>openStage(STG.si));
+    $('paraNext').addEventListener('click',()=>openStage(STG.si+1));
+  }
+}
+
+function renderStageBody(){
+  const st=STAGES[STG.si];
+  if(st.type==='bankedCloze'){renderBankedCloze();return;}
+  if(st.type==='paraMatch'){renderParaMatch();return;}
+  const q=st.qs[STG.qi],body=$('stageBody');
+  const prog=`<div class="text-[10.5px] tracking-[.2em] text-ink-50 mb-3 tabular uppercase">第 ${STG.qi+1} / ${st.qs.length} 题</div>`;
+
+  if(st.type==='listen'){
+    body.innerHTML=prog+`<div class="flex flex-wrap items-center gap-2">
+      <button id="stPlay" class="touch-min inline-flex items-center gap-2 px-4 py-2 bg-pine text-alabaster text-xs rounded-full"><i data-lucide="volume-2" class="w-4 h-4"></i>播放精听语音 (${S.accent} · ${S.rate}x)</button>
+      <button id="stScriptBtn" class="touch-min px-3.5 py-2 hairline rounded-full text-xs text-ink-65">${S.showScript?'隐藏原文对照':'静音/核对原文（支持点词读）'}</button>
+    </div>
+    ${S.showScript?`<p class="mt-3 p-3.5 rounded-xl bg-silk hairline font-display italic text-[17px] text-ink">${renderInteractiveSentence(q.audio)}</p>`:''}
+    <div class="grid gap-2 mt-4" id="opts">${q.opts.map((o,i)=>`<button class="opt font-display text-[17px]" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+    <div id="stageFb" class="mt-4"></div>`;
+    $('stPlay').addEventListener('click',()=>speak(q.audio));
+    $('stScriptBtn').addEventListener('click',()=>{S.showScript=!S.showScript;store.set('showScript',S.showScript);renderStageBody();});
+  }else if(st.type==='read'){
+    body.innerHTML=prog+`<div class="bg-silk hairline rounded-xl p-4 font-display text-[16.5px] leading-[1.8] text-ink">${renderInteractiveSentence(q.passage)}</div>
+      <div class="mt-2 flex items-center justify-between text-[11px] text-ink-50">
+        <span>轻点任意英文单词可即刻听词义读音</span>
+        <button id="rdPlay" class="touch-min text-pine font-medium inline-flex items-center gap-1"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i>朗读全段</button>
+      </div>
+      <p class="font-serifzh font-semibold text-sm mt-2">${escHtml(q.q)}</p>
+      <div class="grid gap-2 mt-3" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+      <div id="stageFb" class="mt-4"></div>`;
+    $('rdPlay').addEventListener('click',()=>speak(q.passage));
+  }else if(st.type==='trans'){
+    body.innerHTML=prog+`<p class="font-serifzh font-semibold text-lg text-velvet">「${escHtml(q.zh)}」</p>
+      <div class="grid gap-2 mt-4" id="opts">${q.opts.map((o,i)=>`<button class="opt font-display text-[17px]" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+      <div id="stageFb" class="mt-4"></div>`;
+  }else if(st.type==='chin'){
+    body.innerHTML=prog+`<div class="border border-terra bg-terra-soft rounded-xl p-4">
+      <div class="text-[10px] tracking-[.22em] text-terra font-semibold uppercase">典型病灶句 Faulty Syntax</div>
+      <p class="font-display text-[17px] mt-1 text-terra line-through">${escHtml(q.bad)}</p></div>
+      <div class="grid gap-2 mt-3" id="opts">${q.opts.map((o,i)=>`<button class="opt font-display text-[16px]" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+      <div id="stageFb" class="mt-4"></div>`;
+  }else if(st.type==='build'){
+    let pool=shuffle(q.tokens.map((t,i)=>({t,i})));
+    body.innerHTML=prog+`<p class="text-xs text-velvet font-medium">${escHtml(q.hint)}</p>
+      <div id="bSlots" class="mt-3 border border-dashed border-gold rounded-xl p-3 flex flex-wrap gap-2 bg-silk" style="min-height:64px"></div>
+      <div id="bPool" class="flex flex-wrap gap-2 mt-3">${pool.map(p=>`<button class="chip-t" data-bt="${escAttr(p.t)}">${escHtml(p.t)}</button>`).join('')}</div>
+      <div class="mt-3 flex items-center justify-between">
+        <button id="bClear" class="touch-min text-xs text-ink-50">清空重排</button>
+        <span class="text-xs text-ink-50">按正确语序逐块点击</span>
+      </div>
+      <div id="stageFb" class="mt-4"></div>`;
+    const slots=[];
+    const sync=()=>{
+      if(slots.length===q.tokens.length){
+        const got=slots.map(s=>s.t),hit=got.join('¦')===q.tokens.join('¦');
+        $('bPool').querySelectorAll('.chip-t').forEach(c=>c.disabled=true);
+        $('bSlots').querySelectorAll('.chip-t').forEach((c,i)=>c.classList.add(hit?'chip-ok':(got[i]===q.tokens[i]?'chip-ok':'chip-bad')));
+        if(hit){STG.ok++;chime('correct');speak(q.tokens.join(' '));}else chime('wrong');
+        $('stageFb').innerHTML=`<div class="border-l-2 ${hit?'border-pine':'border-terra'} bg-silk p-3 rounded-lg">
+          <p class="text-xs font-semibold ${hit?'text-pine':'text-terra'}">${hit?'装配成功 · C1 高分落地':'语序有误 · 参考原句如下'}</p>
+          <p class="font-display italic text-[16px] mt-1 text-ink">${escHtml(q.tokens.join(' '))}</p></div>
+          <div class="mt-3 text-right"><button id="stNext" class="touch-min px-5 py-2 bg-pine text-alabaster text-xs rounded-full">${STG.qi<st.qs.length-1?'下一题':'完成本阶'}</button></div>`;
+        $('stNext').addEventListener('click',nextStage);
+      }
+    };
+    $('bPool').addEventListener('click',e=>{const c=e.target.closest('.chip-t');if(!c||c.disabled)return;c.disabled=true;
+      const s=document.createElement('button');s.className='chip-t chip-velvet';s.textContent=c.dataset.bt;
+      s.addEventListener('click',()=>{s.remove();c.disabled=false;const idx=slots.findIndex(x=>x.el===s);if(idx>=0)slots.splice(idx,1);});
+      slots.push({t:c.dataset.bt,el:s});$('bSlots').appendChild(s);sync();});
+    $('bClear').addEventListener('click',()=>{$('bPool').querySelectorAll('.chip-t').forEach(c=>c.disabled=false);$('bSlots').innerHTML='';slots.length=0;});
+  }
+  const optsEl=body.querySelector('#opts');
+  if(optsEl)optsEl.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>grade(+b.dataset.oi)));
+  icons();
+}
+
+function grade(chosen){
+  const st=STAGES[STG.si],q=st.qs[STG.qi],body=$('stageBody');
+  body.querySelectorAll('#opts .opt').forEach((b,x)=>{b.disabled=true;if(x===q.a)b.classList.add('opt-ok');else if(x===chosen)b.classList.add('opt-bad');});
+  const hit=chosen===q.a;
+  if(hit){STG.ok++;chime('correct');}else chime('wrong');
+  const extra=q.notes?`<div class="mt-2 space-y-1">${q.notes.map((n,x)=>`<p class="text-xs ${x===q.a?'text-pine font-medium':'text-ink-50'}">${'ABCD'[x]} · ${escHtml(n)}</p>`).join('')}</div>`:'';
+  $('stageFb').innerHTML=`<div class="border-l-2 ${hit?'border-pine':'border-terra'} bg-silk p-3.5 rounded-lg">
+    <p class="text-xs font-semibold ${hit?'text-pine':'text-terra'}">${hit?'精准命中':'落入陷阱'}${q.note?' — '+escHtml(q.note):''}</p>${extra}</div>
+    <div class="mt-3 text-right"><button id="stNext" class="touch-min px-5 py-2 bg-pine text-alabaster text-xs rounded-full">${STG.qi<st.qs.length-1?'进入下一题':'查看结果'}</button></div>`;
+  $('stNext').addEventListener('click',nextStage);
+}
+function nextStage(){const st=STAGES[STG.si];STG.qi++;if(STG.qi<st.qs.length)renderStageBody();else finishStage();}
+function finishStage(){
+  const st=STAGES[STG.si],pass=STG.ok>=st.pass,first=pass&&!S.stages[st.id];
+  if(pass){S.stages[st.id]=true;store.set('stages',S.stages);}
+  paintStepper();
+  if(first){addXP(35);celebrate();chime('done');toast(`Stage 0${STG.si+1} 通关印记点亮 · +35 XP`);}
+  $('stageBody').innerHTML=`<div class="text-center py-6">
+    <div class="font-display text-[48px] leading-none tabular ${pass?'text-pine':'text-terra'}">${STG.ok}<span class="text-2xl text-ink-38"> / ${st.qs.length}</span></div>
+    <p class="font-serifzh font-semibold mt-2">${pass?'本阶考核通关印记已收入星图':'建议复盘对应「法」典与词卡后再试'}</p>
+    <div class="mt-5 flex gap-2 justify-center">
+      <button id="stRetry" class="touch-min px-4 py-2 text-xs hairline rounded-full">重刷本阶</button>
+      ${STG.si<STAGES.length-1?'<button id="stNextStage" class="touch-min px-5 py-2 text-xs bg-pine text-alabaster rounded-full">下一阶段 →</button>':'<button id="stToWar" class="touch-min px-5 py-2 text-xs bg-obsidian text-sand rounded-full">直赴黑曜石模考室</button>'}
+    </div></div>`;
+  $('stRetry').addEventListener('click',()=>openStage(STG.si));
+  if($('stNextStage'))$('stNextStage').addEventListener('click',()=>openStage(STG.si+1));
+  if($('stToWar'))$('stToWar').addEventListener('click',()=>showTab('zhan'));
+}
+$('stepper').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b)openStage(+b.dataset.si);});
+
+/* ═════════════ 5. 练 · 五维高分反应特训 ═════════════ */
+const GAMES=[
+ {id:'match',no:'I',name:'同义替换消消乐',desc:'3 组词库 · 90 秒高速配对音频词 ↔ 阅读同义改写',meta:'18 对高频'},
+ {id:'trap',no:'II',name:'听力陷阱雷达',desc:'8 题精听：捕捉否定反转、数字修正与 Hardly 倒装',meta:'8 题精听'},
+ {id:'arch',no:'III',name:'热点汉译英装配工坊',desc:'6 组真题芯片组装（北斗/非遗/双碳/师长影响/目标自律）',meta:'6 组真题'},
+ {id:'reflex',no:'IV',name:'5 秒审题破题反射',desc:'8 轮四大体裁审题：在 5 秒内锁定有分寸的 C1 主论点',meta:'5 秒 / 轮'},
+ {id:'grammar',no:'V',name:'语法与词根极速诊所',desc:'专治虚拟语气、独立主格、Only 倒装与 ject/spect 词根',meta:'6 题闪电'}
+];
+let mgIv=null,rxIv=null,rxTimeout=null;
+function leaveGames(){if(mgIv){clearInterval(mgIv);mgIv=null;}if(rxIv){clearInterval(rxIv);rxIv=null;}if(rxTimeout){clearTimeout(rxTimeout);rxTimeout=null;}}
+function markGameDone(id){if(!S.gamesDone[id]){S.gamesDone[id]=true;store.set('gamesDone',S.gamesDone);addXP(80);}else{addXP(20);}drawConstellation();}
+function renderGameMenu(){
+  leaveGames();$('gameBox').classList.add('hidden');$('gameMenu').classList.remove('hidden');
+  $('gameMenu').innerHTML=GAMES.map(g=>{
+    const done=!!S.gamesDone[g.id];
+    return `<button class="bg-alabaster hairline rounded-xl p-5 text-left card-hover touch-min flex flex-col justify-between" data-g="${g.id}">
+      <div>
+        <div class="flex items-center justify-between"><span class="font-display italic text-2xl text-velvet font-semibold">${g.no}</span>
+          <span class="px-2.5 py-0.5 rounded-full ${done?'bg-pine-soft text-pine':'bg-gold-soft text-gold'} text-[10.5px] font-medium">${done?'✓ 已通关':g.meta}</span></div>
+        <div class="font-serifzh font-semibold text-base mt-2 text-ink">${g.name}</div>
+        <p class="text-xs text-ink-65 mt-1 leading-[1.6]">${g.desc}</p>
+      </div>
+      <div class="mt-3 text-xs text-pine font-medium inline-flex items-center gap-1">进入特训 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></div>
+    </button>`;
+  }).join('');
+  icons();
+}
+function gameShell(inner){$('gameMenu').classList.add('hidden');const box=$('gameBox');box.classList.remove('hidden');box.innerHTML=`<div class="bg-alabaster hairline rounded-xl p-5 md:p-7 shadow-luxury">${inner}</div>`;icons();}
+$('gameMenu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;({match:()=>startMatch(0),trap:startTrap,arch:startArch,reflex:startReflex,grammar:startGrammarLab})[b.dataset.g]();});
+
+function startMatch(setIdx=0){
+  const curSet=setIdx%D.PAIR_SETS.length,pairs=D.PAIR_SETS[curSet];
+  const L=shuffle(pairs.map((p,i)=>({t:p[0],k:i}))),R=shuffle(pairs.map((p,i)=>({t:p[1],k:i})));
+  gameShell(`<div class="flex flex-wrap items-center justify-between gap-2">
+    <button class="gback touch-min text-xs text-ink-50 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>返回</button>
+    <div class="flex items-center gap-4 text-xs"><span class="tabular">剩余 <strong id="mgT" class="text-pine text-base">90</strong>s</span><span class="tabular">已配 <strong id="mgD" class="text-velvet text-base">0</strong>/6</span></div>
+    <div class="flex gap-2">
+      <button id="mgSwap" class="touch-min text-xs text-pine font-medium">切换词组 (${curSet+1}/${D.PAIR_SETS.length})</button>
+      <button id="mgRe" class="touch-min text-xs text-ink-50">重开</button>
+    </div></div>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="space-y-2">${L.map(c=>`<button class="opt font-display text-[17px] flex items-center justify-between" data-side="L" data-k="${c.k}"><span>${c.t}</span><i data-lucide="volume-2" class="w-3.5 h-3.5 text-ink-38 shrink-0"></i></button>`).join('')}</div>
+      <div class="space-y-2">${R.map(c=>`<button class="opt font-display text-[17px] text-center" data-side="R" data-k="${c.k}">${c.t}</button>`).join('')}</div>
+    </div><div id="mgFb" class="mt-4"></div>`);
+  let pick=null,done=0,left=90;
+  clearInterval(mgIv);
+  mgIv=setInterval(()=>{left--;const el=$('mgT');if(!el){clearInterval(mgIv);mgIv=null;return;}el.textContent=left;if(left<=0){clearInterval(mgIv);mgIv=null;end(false);}},1000);
+  function end(win){
+    $('gameBox').querySelectorAll('.opt').forEach(b=>b.disabled=true);
+    if(win){markGameDone('match');celebrate();chime('done');toast('同义替换消消乐通关 · +80 XP');}else{chime('wrong');toast('时间到，再刷一轮提速','warn');}
+    $('mgFb').innerHTML=`<div class="p-3 rounded-lg bg-silk hairline text-xs ${win?'text-pine':'text-terra'}">${win?'6 对完美配对成功！':'完成 '+done+' / 6 对。'}</div>`;
+  }
+  $('gameBox').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(b.disabled)return;
+    if(b.dataset.side==='L')speak(b.textContent.trim());
+    if(!pick||pick.side===b.dataset.side){$('gameBox').querySelectorAll('.opt').forEach(o=>o.classList.remove('chip-ok'));b.classList.add('chip-ok');pick={side:b.dataset.side,k:b.dataset.k,el:b};return;}
+    if(pick.k===b.dataset.k){
+      pick.el.classList.add('opt-ok');b.classList.add('opt-ok');pick.el.disabled=b.disabled=true;
+      pick.el.querySelector('span').textContent+=' ✓';b.textContent+=' ✓';chime('correct');pick=null;done++;
+      $('mgD').textContent=done;if(done===6){clearInterval(mgIv);mgIv=null;end(true);}
+    }else{
+      b.classList.add('shake');pick.el.classList.add('shake');chime('wrong');
+      const p=pick.el;setTimeout(()=>{b.classList.remove('shake');p.classList.remove('shake');p.classList.remove('chip-ok');},400);pick=null;
+    }
+  }));
+  $('gameBox').querySelector('.gback').addEventListener('click',renderGameMenu);
+  $('mgRe').addEventListener('click',()=>startMatch(curSet));
+  $('mgSwap').addEventListener('click',()=>startMatch(curSet+1));
+}
+
+function startTrap(){
+  const st={i:0,ok:0};
+  function draw(){
+    const q=D.TRAPS[st.i];
+    gameShell(`<div class="flex items-center justify-between"><button class="gback touch-min text-xs text-ink-50 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>返回</button>
+      <span class="text-xs text-ink-50 tabular">第 ${st.i+1} / ${D.TRAPS.length} 题 · 命中 ${st.ok}</span></div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="tpPlay" class="touch-min px-4 py-2 bg-pine text-alabaster text-xs rounded-full inline-flex items-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i>播放 (${S.accent} · ${S.rate}x)</button>
+        <button id="tpScriptBtn" class="touch-min px-3.5 py-2 hairline rounded-full text-xs">${S.showScript?'隐藏原文':'显示原文（可点词读）'}</button>
+      </div>
+      ${S.showScript?`<p class="mt-3 p-3.5 rounded-xl bg-silk hairline font-display italic text-[16px]">${renderInteractiveSentence(q.audio)}</p>`:''}
+      <div class="grid gap-2 mt-4" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+      <div id="fb" class="mt-4"></div>`);
+    $('tpPlay').addEventListener('click',()=>speak(q.audio));
+    $('tpScriptBtn').addEventListener('click',()=>{S.showScript=!S.showScript;store.set('showScript',S.showScript);draw();});
+    $('gameBox').querySelectorAll('#opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      const i=+b.dataset.oi,hit=i===q.a;
+      $('gameBox').querySelectorAll('#opts .opt').forEach((x,xi)=>{x.disabled=true;if(xi===q.a)x.classList.add('opt-ok');else if(xi===i)x.classList.add('opt-bad');});
+      if(hit){st.ok++;chime('correct');}else chime('wrong');
+      $('fb').innerHTML=`<div class="border-l-2 ${hit?'border-pine':'border-terra'} bg-silk p-3 rounded-lg"><p class="font-display italic text-[15px]">${escHtml(q.audio)}</p><p class="text-xs mt-1 ${hit?'text-pine':'text-terra'}">${escHtml(q.note)}</p></div>
+        <div class="mt-3 text-right"><button id="nx" class="touch-min px-5 py-2 bg-pine text-alabaster text-xs rounded-full">${st.i<D.TRAPS.length-1?'下一题':'完成复盘'}</button></div>`;
+      $('nx').addEventListener('click',()=>{st.i++;st.i<D.TRAPS.length?draw():fin();});
+    }));
+    $('gameBox').querySelector('.gback').addEventListener('click',renderGameMenu);
+  }
+  function fin(){
+    const win=st.ok>=6;if(win){markGameDone('trap');celebrate();chime('done');toast('听力陷阱雷达通关 · +80 XP');}
+    $('fb').innerHTML=`<div class="p-4 rounded-xl bg-silk hairline text-center"><div class="font-display text-3xl text-pine">${st.ok} / ${D.TRAPS.length}</div>
+      <div class="mt-3 flex gap-2 justify-center"><button id="re" class="touch-min px-4 py-2 text-xs hairline rounded-full">再来一轮</button><button id="bk" class="touch-min px-5 py-2 text-xs bg-pine text-alabaster rounded-full">返回大厅</button></div></div>`;
+    $('re').addEventListener('click',startTrap);$('bk').addEventListener('click',renderGameMenu);
+  }
+  draw();
+}
+
+function startArch(){
+  const st={i:0,ok:0};
+  function draw(){
+    const q=D.ARCS[st.i];const pool=shuffle(q.answer.concat(q.dis));
+    gameShell(`<div class="flex items-center justify-between"><button class="gback touch-min text-xs text-ink-50 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>返回</button>
+      <span class="text-xs text-ink-50 tabular">第 ${st.i+1} / ${D.ARCS.length} 句 · 已拼 ${st.ok}</span></div>
+      <div class="p-4 rounded-xl bg-trav-soft hairline mt-3"><p class="font-serifzh font-semibold text-base text-ink">「${escHtml(q.zh)}」</p></div>
+      <div id="aSlots" class="mt-3 border border-dashed border-gold rounded-xl p-3 flex flex-wrap gap-2 bg-silk" style="min-height:64px"></div>
+      <div id="aPool" class="flex flex-wrap gap-2 mt-3">${pool.map(t=>`<button class="chip-t" data-t="${escAttr(t)}">${escHtml(t)}</button>`).join('')}</div>
+      <div class="mt-3 flex justify-between"><button id="aClear" class="touch-min text-xs text-ink-50">清空</button>
+        <button id="aCheck" class="touch-min px-5 py-2 bg-pine text-alabaster text-xs rounded-full">校验译句</button></div>
+      <div id="fb" class="mt-4"></div>`);
+    const slots=[];
+    $('aPool').addEventListener('click',e=>{const c=e.target.closest('.chip-t');if(!c||c.disabled)return;c.disabled=true;
+      const s=document.createElement('button');s.className='chip-t chip-velvet';s.textContent=c.dataset.t;
+      s.addEventListener('click',()=>{s.remove();c.disabled=false;const idx=slots.findIndex(x=>x.el===s);if(idx>=0)slots.splice(idx,1);});
+      slots.push({t:c.dataset.t,el:s});$('aSlots').appendChild(s);});
+    $('aClear').addEventListener('click',()=>{$('aPool').querySelectorAll('.chip-t').forEach(c=>c.disabled=false);$('aSlots').innerHTML='';slots.length=0;});
+    $('aCheck').addEventListener('click',()=>{
+      if(slots.length!==q.answer.length){toast('意群芯片数与目标句不一致，检查是否混入干扰项','warn');return;}
+      const hit=slots.map(s=>s.t).join('¦')===q.answer.join('¦');
+      slots.forEach((s,i)=>s.el.classList.add(hit||s.t===q.answer[i]?'chip-ok':'chip-bad'));
+      if(hit){st.ok++;chime('correct');speak(q.answer.join(' '));}else chime('wrong');
+      $('aCheck').disabled=true;
+      $('fb').innerHTML=`<div class="border-l-2 ${hit?'border-pine':'border-terra'} bg-silk p-3 rounded-lg"><p class="text-xs font-semibold ${hit?'text-pine':'text-terra'}">${hit?'装配精准':'语序有误'}</p>
+        <p class="font-display italic text-[15px] mt-1">${escHtml(q.answer.join(' '))}</p></div>
+        <div class="mt-3 text-right"><button id="nx" class="touch-min px-5 py-2 bg-pine text-alabaster text-xs rounded-full">${st.i<D.ARCS.length-1?'下一句':'结算奖励'}</button></div>`;
+      $('nx').addEventListener('click',()=>{st.i++;st.i<D.ARCS.length?draw():fin();});
+    });
+    $('gameBox').querySelector('.gback').addEventListener('click',renderGameMenu);
+  }
+  function fin(){markGameDone('arch');celebrate();chime('done');toast('长难句翻译工坊完成 · +80 XP');
+    $('fb').innerHTML=`<div class="p-4 rounded-xl bg-silk hairline text-center text-xs text-pine">精准装配 ${st.ok} / ${D.ARCS.length} 句！点击 <button id="bk" class="underline font-semibold">返回大厅</button></div>`;
+    $('bk').addEventListener('click',renderGameMenu);
+  }
+  draw();
+}
+
+function startReflex(){
+  const st={i:0,ok:0};
+  function draw(){
+    const q=D.RXS[st.i];let left=5.0;
+    gameShell(`<div class="flex items-center justify-between"><button class="gback touch-min text-xs text-ink-50 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>返回</button>
+      <span class="text-xs text-ink-50 tabular">第 ${st.i+1} / ${D.RXS.length} 轮 · 命中 ${st.ok}</span>
+      <span id="rxSec" class="font-display text-xl text-velvet font-bold tabular">5.0s</span></div>
+      <p class="font-display italic text-[20px] mt-3 text-ink">${escHtml(q.p)}</p>
+      <div class="grid gap-2 mt-4" id="opts">${q.opts.map((o,i)=>`<button class="opt font-display text-[15.5px]" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+      <div id="fb" class="mt-4"></div>`);
+    clearInterval(rxIv);
+    rxIv=setInterval(()=>{left-=0.1;const el=$('rxSec');if(!el){clearInterval(rxIv);rxIv=null;return;}el.textContent=Math.max(0,left).toFixed(1)+'s';if(left<=0){clearInterval(rxIv);rxIv=null;resolve(-1);}},100);
+    function resolve(i){
+      clearInterval(rxIv);rxIv=null;const hit=i===q.a;
+      $('gameBox').querySelectorAll('#opts .opt').forEach((x,xi)=>{x.disabled=true;if(xi===q.a)x.classList.add('opt-ok');else if(xi===i)x.classList.add('opt-bad');});
+      if(hit){st.ok++;chime('correct');}else chime('wrong');
+      $('fb').innerHTML=`<div class="p-3 rounded-lg bg-silk hairline text-xs ${hit?'text-pine':'text-terra'}">${hit?'反射命中 · 高分学术分寸':'超时或落入绝对化'}</div>`;
+      rxTimeout=setTimeout(()=>{rxTimeout=null;st.i++;st.i<D.RXS.length?draw():fin();},1350);
+    }
+    $('gameBox').querySelectorAll('#opts .opt').forEach(b=>b.addEventListener('click',()=>resolve(+b.dataset.oi)));
+    $('gameBox').querySelector('.gback').addEventListener('click',()=>{leaveGames();renderGameMenu();});
+  }
+  function fin(){
+    const win=st.ok>=6;if(win){markGameDone('reflex');celebrate();chime('done');toast('5 秒破题反射通关 · +80 XP');}
+    $('fb').innerHTML=`<div class="p-4 rounded-xl bg-silk hairline text-center"><div class="font-display text-3xl text-pine">${st.ok} / ${D.RXS.length}</div>
+      <div class="mt-3 flex gap-2 justify-center"><button id="re" class="touch-min px-4 py-2 text-xs hairline rounded-full">再来一轮</button><button id="bk" class="touch-min px-5 py-2 text-xs bg-pine text-alabaster rounded-full">返回大厅</button></div></div>`;
+    $('re').addEventListener('click',startReflex);$('bk').addEventListener('click',renderGameMenu);
+  }
+  draw();
+}
+
+function startGrammarLab(){
+  const st={i:0,ok:0};
+  function draw(){
+    const q=D.GRAMMAR_LAB[st.i];
+    gameShell(`<div class="flex items-center justify-between"><button class="gback touch-min text-xs text-ink-50 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>返回</button>
+      <span class="px-2.5 py-0.5 rounded-full bg-velvet-soft text-velvet text-[11px] font-medium">${escHtml(q.cat)}</span>
+      <span class="text-xs text-ink-50 tabular">${st.i+1} / ${D.GRAMMAR_LAB.length}</span></div>
+      <p class="font-display text-[20px] leading-relaxed mt-4 text-ink">${escHtml(q.q)}</p>
+      <div class="grid sm:grid-cols-2 gap-2 mt-4" id="opts">${q.opts.map((o,i)=>`<button class="opt font-display text-[17px] text-center" data-oi="${i}">${escHtml(o)}</button>`).join('')}</div>
+      <div id="fb" class="mt-4"></div>`);
+    $('gameBox').querySelectorAll('#opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      const i=+b.dataset.oi,hit=i===q.a;
+      $('gameBox').querySelectorAll('#opts .opt').forEach((x,xi)=>{x.disabled=true;if(xi===q.a)x.classList.add('opt-ok');else if(xi===i)x.classList.add('opt-bad');});
+      if(hit){st.ok++;chime('correct');}else chime('wrong');
+      $('fb').innerHTML=`<div class="p-3 rounded-lg bg-silk hairline text-xs ${hit?'text-pine':'text-terra'}">${escHtml(q.note)}</div>
+        <div class="mt-3 text-right"><button id="nx" class="touch-min px-5 py-2 bg-pine text-alabaster text-xs rounded-full">${st.i<D.GRAMMAR_LAB.length-1?'下一题':'完成诊所'}</button></div>`;
+      $('nx').addEventListener('click',()=>{st.i++;st.i<D.GRAMMAR_LAB.length?draw():fin();});
+    }));
+    $('gameBox').querySelector('.gback').addEventListener('click',renderGameMenu);
+  }
+  function fin(){markGameDone('grammar');celebrate();chime('done');toast('语法与词根诊所通关 · +80 XP');
+    $('fb').innerHTML=`<div class="p-4 rounded-xl bg-silk hairline text-center"><div class="font-display text-3xl text-pine">${st.ok} / ${D.GRAMMAR_LAB.length}</div>
+      <button id="bk" class="mt-3 touch-min px-5 py-2 text-xs bg-pine text-alabaster rounded-full">返回大厅</button></div>`;
+    $('bk').addEventListener('click',renderGameMenu);
+  }
+  draw();
+}
+
+/* ═════════════ 6. 法 · 四卷典藏指南 ═════════════ */
+let curLaw='l497';
+function renderLawTabs(){$('lawTabs').innerHTML=Object.keys(D.LAWS).map(k=>`<button class="tabbtn py-2.5 ${curLaw===k?'on':''} text-sm font-serifzh text-ink-65 transition" data-lk="${k}">${D.LAWS[k].name}</button>`).join('');}
+function renderLaws(){
+  const L=D.LAWS[curLaw],box=$('lawBox');
+  if(curLaw==='ch10'){
+    box.innerHTML=`<div class="grid md:grid-cols-2 gap-3">${L.fixes.map((f,i)=>`<div class="p-4 bg-alabaster hairline rounded-xl flex gap-3">
+      <span class="font-display text-lg text-gold tabular shrink-0">${i+1}.</span>
+      <div><div class="text-xs text-terra line-through">${escHtml(f[0])}</div>
+        <button data-act="speak" data-txt="${escAttr(f[1])}" class="text-sm text-pine font-semibold mt-0.5 text-left hover:underline">${escHtml(f[1])}</button>
+        <div class="text-[11px] text-ink-50 mt-1">${escHtml(f[2])}</div></div></div>`).join('')}</div>
+      <div class="mt-4 bg-trav-soft hairline rounded-xl p-5"><div class="text-[10px] tracking-[.25em] uppercase text-velvet font-semibold">ZERO-PREPOSITION VERBS · 十大零介词禁区（轻点听读）</div>
+      <div class="flex flex-wrap gap-2 mt-3">${L.zero.map(z=>`<button data-act="speak" data-txt="${z}" class="chip-t">${z}</button>`).join('')}</div></div>`;
+  }else{
+    const sched=L.schedule?`<div class="bg-alabaster border border-velvet rounded-xl p-5 mb-5 shadow-luxury">
+      <div class="text-[10px] tracking-[.24em] uppercase text-velvet font-semibold mb-3">DECEMBER CET-6 TIMETABLE · 15:00–17:25 全场真实时间轴</div>
+      <div class="space-y-2.5">${L.schedule.map(s=>`<div class="p-3 rounded-lg bg-silk hairline flex flex-col sm:flex-row sm:items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-velvet text-alabaster text-[11px] tabular shrink-0">${escHtml(s.time)}</span>
+        <div><div class="text-xs font-semibold text-ink">${escHtml(s.title)}</div><div class="text-xs text-ink-65 mt-0.5">${escHtml(s.detail)}</div></div>
+      </div>`).join('')}</div></div>`:'';
+    box.innerHTML=sched+`<div class="grid md:grid-cols-2 gap-4">${L.items.map(it=>`<div class="bg-alabaster hairline rounded-xl p-5 flex flex-col justify-between space-y-3">
+      <div><h4 class="font-serifzh font-semibold text-base text-velvet">${escHtml(it.t)}</h4>
+        <p class="text-xs text-ink-65 mt-1.5 leading-[1.7]">${escHtml(it.zh)}</p></div>
+      <div class="p-3 rounded-lg bg-silk hairline flex items-start gap-2.5">
+        <button data-act="speak" data-txt="${escAttr(it.en)}" class="w-9 h-9 rounded-full bg-pine text-alabaster flex items-center justify-center shrink-0"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+        <p class="font-display italic text-[15px] leading-snug text-pine">${renderInteractiveSentence(it.en)}</p>
+      </div></div>`).join('')}</div>`;
+  }
+  icons();
+}
+$('lawTabs').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b)return;curLaw=b.dataset.lk;renderLawTabs();renderLaws();});
+
+/* ═════════════ 7. 战 · 计时器与 710 预测器 ═════════════ */
+const CIRC=741.42;
+const tm={mode:D.MODES[0],dur:130*60,left:130*60,run:false,iv:null,endAt:0,finFlag:false};
+function fmtT(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function paintModes(){$('modePills').innerHTML=D.MODES.map(m=>`<button class="touch-min px-3 py-1.5 border rounded-full text-xs tabular ${tm.mode.id===m.id?'border-gold text-gold-bright bg-sand-soft':'border-sand-soft text-sand-70'}" data-mid="${m.id}">${m.name} ${m.min}m</button>`).join('');}
+function paintPace(){
+  const elapsed=tm.dur-tm.left;
+  $('paceList').innerHTML=tm.mode.pace.map(p=>{
+    const past=elapsed>=p[1]*60,now=elapsed>=p[0]*60&&elapsed<p[1]*60;
+    return `<div class="p-2.5 rounded-lg ${now?'bg-sand-soft border-l-2 border-gold':past?'text-sand-50':''}">
+      <div class="text-xs font-medium ${now?'text-gold-bright':'text-sand'} tabular">${p[0]}–${p[1]}m · ${escHtml(p[2])}</div>
+      <div class="text-[11px] text-sand-70 mt-0.5">${escHtml(p[3])}</div></div>`;
+  }).join('');
+}
+function paintTimer(){$('timeText').textContent=fmtT(tm.left);$('ringFg').setAttribute('stroke-dashoffset',(CIRC*(1-tm.left/tm.dur)).toFixed(2));paintPace();}
+function tmStop(){if(tm.iv){clearInterval(tm.iv);tm.iv=null;}tm.run=false;$('tmGo').innerHTML='<i data-lucide="play" class="w-3.5 h-3.5"></i><span>开始计时</span>';icons();}
+function tmSet(m){tmStop();tm.mode=m;tm.dur=m.min*60;tm.left=tm.dur;tm.finFlag=false;$('timeSub').textContent=m.name+' · '+m.en;paintModes();paintTimer();}
+$('modePills').addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(!b)return;const m=D.MODES.find(x=>x.id===b.dataset.mid);tmSet(m);toast(`已切换至 ${m.name} (${m.min} 分钟)`,'info');});
+$('tmGo').addEventListener('click',()=>{
+  if(tm.run){tmStop();toast('计时已暂停','info');return;}
+  if(tm.left<=0){tm.left=tm.dur;tm.finFlag=false;}
+  tm.run=true;tm.endAt=Date.now()+tm.left*1000;$('tmGo').innerHTML='<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>暂停</span>';icons();
+  tm.iv=setInterval(()=>{tm.left=(tm.endAt-Date.now())/1000;if(tm.left<=0){tm.left=0;tmStop();paintTimer();if(!tm.finFlag){tm.finFlag=true;chime('done');celebrate();addXP(100);toast(tm.mode.name+' 挑战达成 · +100 XP');}return;}paintTimer();},250);
+});
+$('tmReset').addEventListener('click',()=>{tm.left=tm.dur;tm.finFlag=false;tmStop();paintTimer();toast('计时已归零','info');});
+let scT=null;$('scratch').value=S.scratch;
+function paintScratchCount(){const t=$('scratch').value;const en=(t.match(/[A-Za-z0-9'-]+/g)||[]).length;$('scratchCount').textContent=`字符 ${t.length} · 英文词 ${en}`;}
+$('scratch').addEventListener('input',()=>{paintScratchCount();clearTimeout(scT);scT=setTimeout(()=>{S.scratch=$('scratch').value;store.set('scratch',S.scratch);},350);});
+
+const TGT={l:210,r:210,w:180};
+function predict(){
+  ['l','r','w'].forEach(k=>{const el=$('sl'+k.toUpperCase());if(el)el.value=S.sliders[k];});
+  $('vL').textContent=S.sliders.l.toFixed(1)+' / 248.5';$('vR').textContent=S.sliders.r.toFixed(1)+' / 248.5';$('vW').textContent=S.sliders.w.toFixed(1)+' / 213';
+  const total=S.sliders.l+S.sliders.r+S.sliders.w;
+  $('predTotal').textContent=total.toFixed(1);$('readiness').textContent=total.toFixed(1);
+  const gap=600-total;
+  $('predGap').innerHTML=gap>0?`距离 600+ 还差 <strong class="text-gold-bright">${gap.toFixed(1)}</strong> 分`:`已越过 600 线 <strong class="text-gold-bright">${(-gap).toFixed(1)}</strong> 分！`;
+  const mods=[{n:'听力',k:'l',max:248.5},{n:'阅读',k:'r',max:248.5},{n:'写译',k:'w',max:213}];
+  $('predBars').innerHTML=mods.map(m=>`<div><div class="flex justify-between text-[11px]"><span>${m.n}</span><span class="text-sand-50 tabular">600+ 参考 ${TGT[m.k]}</span></div>
+    <div class="relative bg-sand-soft rounded-full mt-1" style="height:6px"><div class="bg-gold rounded-full" style="height:6px;width:${Math.min(100,S.sliders[m.k]/m.max*100).toFixed(1)}%"></div></div></div>`).join('');
+  const worst=['l','r','w'].sort((a,b)=>(TGT[b]-S.sliders[b])-(TGT[a]-S.sliders[a]))[0];
+  const recMap={l:['去「试 · Stage 02 讲座」&「练 · 听力陷阱」','lian'],r:['去「试 · Section B 段落匹配 & Section C 仔细阅读」','shi'],w:['去「法 · 五大语法与写作体裁」','fa']};
+  $('predRec').innerHTML=`当前第一提分杠杆：<strong>${recMap[worst][0]}</strong> <button data-go="${recMap[worst][1]}" class="ml-1 px-2.5 py-0.5 border border-gold text-gold-bright rounded-full text-[11px]">直达</button>`;
+  store.set('sliders',S.sliders);drawConstellation();
+}
+['slL','slR','slW'].forEach((id,i)=>$(id).addEventListener('input',()=>{S.sliders[['l','r','w'][i]]=+$(id).value;predict();}));
+
+/* ═════════════ 8. 影子跟读麦克风回声比较 ═════════════ */
+let echoRecorder=null,echoChunks=[],echoUrl=null,isRecording=false,recStopTimer=null;
+$('echoRecBtn').addEventListener('click',async ()=>{
+  if(isRecording&&echoRecorder){clearTimeout(recStopTimer);echoRecorder.stop();return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+    toast('当前浏览器环境暂不支持麦克风录制，请在 Safari HTTPS 下打开','warn');return;
+  }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    echoChunks=[];echoRecorder=new MediaRecorder(stream);
+    echoRecorder.ondataavailable=e=>{if(e.data.size>0)echoChunks.push(e.data);};
+    echoRecorder.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());isRecording=false;
+      $('echoRecLabel').textContent='2. 重录跟读';$('echoStatus').textContent='已录完 · 可点回放对比';
+      const blob=new Blob(echoChunks,{type:echoRecorder.mimeType||'audio/webm'});
+      if(echoUrl)URL.revokeObjectURL(echoUrl);
+      echoUrl=URL.createObjectURL(blob);$('echoPlayBtn').disabled=false;
+    };
+    isRecording=true;echoRecorder.start();
+    $('echoRecLabel').textContent='点击结束 (最长6秒)';$('echoStatus').textContent='正在录音跟读…';
+    recStopTimer=setTimeout(()=>{if(isRecording&&echoRecorder)echoRecorder.stop();},6000);
+  }catch(e){
+    toast('未能开启麦克风权限，仍可正常使用多源示范朗读','warn');
+  }
+});
+$('echoPlayBtn').addEventListener('click',()=>{
+  if(!echoUrl)return;
+  const playSample=()=>{
+    speak('Pervasive algorithms warrant rigorous ethical scrutiny.',1);
+    setTimeout(()=>{try{new Audio(echoUrl).play();}catch(e){}},3600);
+  };
+  playSample();
+});
+
+/* ═════════════ 9. 隐蔽创意伊登机关 & 全局事件 ═════════════ */
+const IDUN_SEQ=['I','D','U','N'],IDUN_NOTES=[523.25,659.25,783.99,987.77];
+let idunProgress=0,colTapCount=0,colReset=null,colHold=null;
+function openIdunFolio(){S.idunFound=true;store.set('idunFound',true);$('colophonDot').classList.remove('hidden');chime('done');$('idunModal').classList.remove('hidden');$('idunModal').classList.add('flex');}
+function closeIdunFolio(){$('idunModal').classList.add('hidden');$('idunModal').classList.remove('flex');}
+document.querySelectorAll('.idun-key').forEach(el=>el.addEventListener('click',e=>{
+  e.stopPropagation();const ch=el.dataset.ik;
+  if(ch===IDUN_SEQ[idunProgress]){tone(IDUN_NOTES[idunProgress],0,.2,'sine',.045);el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),420);idunProgress++;if(idunProgress===4){idunProgress=0;openIdunFolio();}}
+  else{idunProgress=ch==='I'?1:0;if(idunProgress===1)tone(IDUN_NOTES[0],0,.18,'sine',.04);}
+}));
+const colBtn=$('colophonTrigger');if(S.idunFound)$('colophonDot').classList.remove('hidden');
+colBtn.addEventListener('pointerdown',()=>{clearTimeout(colHold);colHold=setTimeout(openIdunFolio,550);});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>colBtn.addEventListener(ev,()=>clearTimeout(colHold)));
+colBtn.addEventListener('click',()=>{if(S.idunFound){openIdunFolio();return;}colTapCount++;clearTimeout(colReset);colReset=setTimeout(()=>{colTapCount=0;},1400);if(colTapCount>=3){colTapCount=0;openIdunFolio();}});
+$('closeIdunBtn').addEventListener('click',closeIdunFolio);
+
+function showTab(k){
+  leaveGames();renderGameMenu();
+  ['ci','shi','lian','fa','zhan'].forEach(x=>$('p-'+x).classList.toggle('hidden',x!==k));
+  document.querySelectorAll('.tabbtn[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tabbtn[data-t]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){showTab(g.dataset.go);return;}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='speak'){speak(b.dataset.txt);}
+  else if(a==='speak-word'){e.stopPropagation();speak(b.dataset.txt,1);}
+  else if(a==='master'){const id=b.dataset.id,i=S.mastered.indexOf(id);
+    if(i>=0){S.mastered.splice(i,1);store.set('mastered',S.mastered);toast('已取消掌握','info');}
+    else{S.mastered.push(id);store.set('mastered',S.mastered);addXP(5);chime('correct');toast('已掌握 +5 XP');}
+    renderCards();}
+  else if(a==='delcustom'){S.custom=S.custom.filter(c=>c.id!==b.dataset.id);store.set('custom',S.custom);renderCards();toast('已移除薄弱词','info');}
+});
+
+function paintVoiceUI(){
+  $('voicePillText').textContent=`${S.accent} · ${S.rate}x${S.loopCount>1?' · '+S.loopCount+'x':''}`;
+  $('accUSBtn').className=`touch-min px-3 py-2 rounded-lg text-xs border ${S.accent==='US'?'bg-pine text-alabaster border-pine font-medium':'hairline text-ink-80'}`;
+  $('accUKBtn').className=`touch-min px-3 py-2 rounded-lg text-xs border ${S.accent==='UK'?'bg-pine text-alabaster border-pine font-medium':'hairline text-ink-80'}`;
+  document.querySelectorAll('.rate-opt').forEach(btn=>{const on=+btn.dataset.rv===S.rate;btn.className=`rate-opt touch-min py-2 rounded-lg text-xs tabular border ${on?'bg-pine text-alabaster border-pine font-medium':'hairline text-ink-80'}`;});
+  document.querySelectorAll('.loop-opt').forEach(btn=>{const on=+btn.dataset.lv===S.loopCount;btn.className=`loop-opt touch-min py-2 rounded-lg text-xs tabular border ${on?'bg-velvet text-alabaster border-velvet font-medium':'hairline text-ink-80'}`;});
+  pickBestVoice();
+}
+$('voiceBtn').addEventListener('click',()=>{paintVoiceUI();$('voiceModal').classList.remove('hidden');$('voiceModal').classList.add('flex');icons();});
+$('closeVoiceModal').addEventListener('click',()=>{$('voiceModal').classList.add('hidden');$('voiceModal').classList.remove('flex');});
+$('accUSBtn').addEventListener('click',()=>{S.accent='US';store.set('accent','US');paintVoiceUI();toast('已切至 US 美音标准','info');});
+$('accUKBtn').addEventListener('click',()=>{S.accent='UK';store.set('accent','UK');paintVoiceUI();toast('已切至 UK 英音主播','info');});
+document.querySelectorAll('.rate-opt').forEach(btn=>btn.addEventListener('click',()=>{S.rate=+btn.dataset.rv;store.set('rate',S.rate);paintVoiceUI();toast(`语速调整为 ${S.rate}x`,'info');}));
+document.querySelectorAll('.loop-opt').forEach(btn=>btn.addEventListener('click',()=>{S.loopCount=+btn.dataset.lv;store.set('loopCount',S.loopCount);paintVoiceUI();toast(`连读次数设为 ${S.loopCount}x`,'info');}));
+$('auditionBtn').addEventListener('click',()=>speak('Pervasive algorithms warrant rigorous ethical scrutiny.'));
+
+function paintSound(){$('soundBtn').innerHTML=`<i data-lucide="${S.sound?'volume-2':'volume-x'}" class="w-4 h-4"></i>`;$('soundBtn').classList.toggle('text-terra',!S.sound);icons();}
+$('soundBtn').addEventListener('click',()=>{S.sound=!S.sound;store.set('sound',S.sound);if(!S.sound)stopSpeechQueues();paintSound();if(S.sound)chime('flip');toast(S.sound?'声音已开启':'静音模式','info');});
+
+$('appEntryBtn').addEventListener('click',()=>{$('appEntryModal').classList.remove('hidden');$('appEntryModal').classList.add('flex');icons();});
+$('closeAppEntry').addEventListener('click',()=>{$('appEntryModal').classList.add('hidden');$('appEntryModal').classList.remove('flex');});
+$('copyPageUrlBtn').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>toast('已复制当前网址')).catch(()=>toast('请在右上角选择“在 Safari 中打开”','info'));});
+$('exportCodeBtn').addEventListener('click',()=>{try{const c='CET6-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('transferCodeInput').value=c;if(navigator.clipboard)navigator.clipboard.writeText(c).catch(()=>{});toast('已生成并复制进度迁移码');}catch(e){}});
+$('importCodeBtn').addEventListener('click',()=>{
+  const raw=($('transferCodeInput').value||'').trim();if(!raw.startsWith('CET6-')){toast('请粘贴有效迁移码','warn');return;}
+  try{const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));Object.assign(S,data);Object.keys(S).forEach(k=>store.set(k,S[k]));location.reload();}catch(e){toast('迁移码格式有误','warn');}
+});
+
+$('resetBtn').addEventListener('click',()=>{$('resetModal').classList.remove('hidden');$('resetModal').classList.add('flex');});
+$('cancelReset').addEventListener('click',()=>{$('resetModal').classList.add('hidden');$('resetModal').classList.remove('flex');});
+$('confirmReset').addEventListener('click',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('cet6v2_')).forEach(k=>localStorage.removeItem(k));}catch(e){}location.reload();});
+document.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.close;if(!c)return;const map={reset:'resetModal',appEntry:'appEntryModal',voice:'voiceModal',idun:'idunModal'};const m=$(map[c]);if(m){m.classList.add('hidden');m.classList.remove('flex');}});
+
+/* ═════════════ 10. 启动渲染 ═════════════ */
+paintXP();paintVoiceUI();paintSound();renderChips();renderCards();openStage(0);renderGameMenu();renderLawTabs();renderLaws();paintModes();tmSet(D.MODES[0]);paintScratchCount();predict();icons();
+</script>
+</body>
+</html>

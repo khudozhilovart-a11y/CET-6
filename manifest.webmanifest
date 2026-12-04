@@ -1,0 +1,26 @@
+{
+  "name": "陆佰冲刺 · CET-6 600+ 冲刺系统",
+  "short_name": "陆佰冲刺",
+  "description": "CET-6 十二月冲刺系统 — 词库矩阵、六阶考核、反应特训、法则库与黑曜石模考室",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B5343",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
